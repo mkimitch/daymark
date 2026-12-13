@@ -1,5 +1,10 @@
 <script lang="ts">
-	import { parseCalendarPreviewDate } from '$lib/calendarDecorations';
+	import {
+		getBirthdayDateKeys,
+		getCalendarCivilDateKey,
+		isBirthdayOccurrence,
+		parseCalendarPreviewDate
+	} from '$lib/calendarDecorations';
 	import CalendarDayDecoration from './CalendarDayDecoration.svelte';
 	import { MERGE_ALLDAY_DUPLICATES, mergeAllDayDuplicates } from '$lib/calendarMerge';
 	import { parseCalendarConfigPayload } from '$lib/calendarConfigPayload';
@@ -103,6 +108,7 @@
 		});
 
 	let keyFormatter = $derived(createKeyFormatter(timeZone));
+	const birthdayDateKeys = $derived(getBirthdayDateKeys(renderEvents, keyFormatter.format));
 	let lastDayKey = '';
 	$effect(() => {
 		lastDayKey = keyFormatter.format(now);
@@ -160,6 +166,24 @@
 		}
 		return { ymd: null, dt: null };
 	};
+	// Validate the original input before the display parser can substitute the current date.
+	const hasValidBirthdayStart = (input: unknown, extracted: ReturnType<typeof extractDateInfo>) => {
+		if (typeof input === 'number') return Number.isFinite(new Date(input).getTime());
+		if (!extracted.dt || !Number.isFinite(+extracted.dt)) return false;
+		if (input instanceof Date) return true;
+		const timestamp =
+			typeof input === 'string'
+				? input
+				: input && typeof input === 'object' && 'dateTime' in input
+					? input.dateTime
+					: null;
+		const civilDate =
+			extracted.ymd ??
+			(typeof timestamp === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(timestamp)
+				? timestamp.slice(0, 10)
+				: null);
+		return parseCalendarPreviewDate(civilDate) !== null;
+	};
 	const startOfDay = (d: Date): Date => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 	const isMidnightInZone = (d: Date, zone: string | undefined): boolean => {
 		const parts = new Intl.DateTimeFormat('en-US', {
@@ -167,7 +191,7 @@
 			hour: 'numeric',
 			minute: 'numeric',
 			second: 'numeric',
-			hour12: false
+			hourCycle: 'h23'
 		}).formatToParts(d);
 
 		const val = (t: string) => Number(parts.find((p) => p.type === t)?.value || 0);
@@ -452,9 +476,24 @@
 					looksDateOnlyStart ||
 					allDayBySpan ||
 					(flaggedAllDay && (looksDateOnlyStart || looksDateOnlyEnd || allDayBySpan));
+				const title = e.summary ?? e.title ?? '';
+				const birthdayAllDay =
+					typeof e.allDay === 'boolean'
+						? e.allDay
+						: typeof e.isAllDay === 'boolean'
+							? e.isAllDay
+							: allDay;
 				return {
 					id: e.id,
-					title: e.summary ?? e.title ?? '',
+					title,
+					isBirthday:
+						hasValidBirthdayStart(e.start, sI) &&
+						isBirthdayOccurrence({
+							title,
+							allDay: birthdayAllDay,
+							eventType: e.eventType,
+							status: e.status
+						}),
 					start,
 					end,
 					calendarId: e.calendarId ?? e.calendar ?? e.cal ?? '',
@@ -480,13 +519,17 @@
 				const end = ov.endDate ? parseCalDate(ov.endDate) : undefined;
 				const rawStartYMD = ov.startDate.slice(0, 10);
 				const rawEndYMD = (ov.endDate ?? ov.startDate).slice(0, 10);
+				const allDay = ov.allDay !== false;
 				overlayEvents.push({
 					id: ov.id,
 					title: ov.title,
 					start,
 					end,
 					calendarId: ov.calendarId ?? 'overlay',
-					allDay: ov.allDay !== false,
+					allDay,
+					isBirthday:
+						parseCalendarPreviewDate(ov.startDate) !== null &&
+						isBirthdayOccurrence({ title: ov.title, allDay }),
 					rawStartYMD,
 					rawEndYMD
 				});
@@ -567,7 +610,7 @@
 		visibleWeeks = range.weekRows;
 		return range;
 	};
-	const getVisibleDateKeys = (): string[] => visibleDays.map((d) => keyOf(d));
+	const getVisibleDateKeys = (): string[] => visibleDays.map(getCalendarCivilDateKey);
 
 	const isCurrent = (e: CalEvent) => {
 		const s = e.start as Date;
@@ -581,27 +624,19 @@
 
 	const getAllDayRange = (e: CalEvent): { start: Date; end: Date } => {
 		const rawStart = e.start as Date;
-		const start = startOfDay(rawStart);
-		const rawEnd = (e.end as Date | undefined) || start;
-		let end = startOfDay(rawEnd);
-		if (e.rawEndYMD && (e.allDay || e.rawStartYMD)) {
-			if (!e.rawStartYMD || e.rawEndYMD !== e.rawStartYMD) {
-				const [yy, mm, dd] = e.rawEndYMD.split('-').map(Number);
-				end = new Date(yy, mm - 1, dd);
-				end.setDate(end.getDate() - 1);
-			}
-		} else if (
-			e.allDay &&
-			isMidnightInZone(rawStart, timeZone) &&
-			isMidnightInZone(rawEnd, timeZone) &&
-			!sameDay(rawStart, rawEnd)
-		) {
-			end = new Date(rawEnd);
-			end.setDate(end.getDate() - 1);
-			end = startOfDay(end);
-		}
-		if (end < start) end = start;
-		return { start, end };
+		const start = parseCalDate(e.rawStartYMD ?? keyOf(rawStart));
+		const rawEnd = e.end as Date | undefined;
+		if (!rawEnd) return { start, end: start };
+
+		let end = parseCalDate(e.rawEndYMD ?? keyOf(rawEnd));
+		// Date-only and zoned-midnight ends are exclusive, except a same-day overlay.
+		const exclusive = e.rawEndYMD
+			? e.rawEndYMD !== e.rawStartYMD
+			: isMidnightInZone(rawStart, timeZone) &&
+				isMidnightInZone(rawEnd, timeZone) &&
+				!sameDay(rawStart, rawEnd);
+		if (exclusive) end = addDays(end, -1);
+		return { start, end: end < start ? start : end };
 	};
 
 	const sortAllDayItems = (left: AllDayItem, right: AllDayItem): number => {
@@ -630,7 +665,7 @@
 
 	const computeAllDayLayout = (): Record<string, AllDayItem[]> => {
 		const itemsByDay: Record<string, AllDayItem[]> = {};
-		for (const day of visibleDays) itemsByDay[keyOf(day)] = [];
+		for (const day of visibleDays) itemsByDay[getCalendarCivilDateKey(day)] = [];
 
 		displayEvents.forEach((e, sourceIndex) => {
 			if (!e.allDay) return;
@@ -638,12 +673,12 @@
 			for (const day of visibleDays) {
 				const dayStart = startOfDay(day);
 				if (dayStart < start || dayStart > end) continue;
-				const dayKey = keyOf(day);
+				const dayKey = getCalendarCivilDateKey(day);
 				itemsByDay[dayKey]?.push({
 					kind: 'event',
 					e,
-					isStart: sameDay(start, day),
-					isEnd: sameDay(end, day),
+					isStart: +start === +dayStart,
+					isEnd: +end === +dayStart,
 					sortStart: start.getTime(),
 					sortEnd: end.getTime(),
 					sourceIndex
@@ -667,8 +702,8 @@
 			? `task:${item.task.id}`
 			: `event:${item.e.id ?? `${item.e.calendarId || ''}:${item.e.title}:${String(item.e.start)}`}:${dayKey}:${index}`;
 
-	const groupTimedForDay = (d: Date): Array<{ mins: number; items: CalEvent[] }> => {
-		const list = displayEvents.filter((e) => !e.allDay && sameDay(e.start as Date, d));
+	const groupTimedForDay = (dayKey: string): Array<{ mins: number; items: CalEvent[] }> => {
+		const list = displayEvents.filter((e) => !e.allDay && keyOf(e.start as Date) === dayKey);
 		const groups = new Map<number, CalEvent[]>();
 		for (const e of list) {
 			const dt = e.start as Date;
@@ -766,7 +801,7 @@
 		<div class="weekday-row">
 			{#each visibleWeeks[0] || [] as d}
 				{@const isWeekend = d.getDay() === 0 || d.getDay() === 6}
-				{@const isToday = sameDay(d, now)}
+				{@const isToday = getCalendarCivilDateKey(d) === keyOf(now)}
 				<div class="dow {isWeekend ? 'is-weekend' : ''} {isToday ? 'is-today' : ''}">
 					{dateTime.formatDate(d, { preset: 'calendarWeekday', timeZone: null })}
 				</div>
@@ -777,22 +812,25 @@
 				<div class="week-row">
 					{#each week as d, dayIndex}
 						{@const visibleIndex = weekIndex * 7 + dayIndex}
-						{@const dayKey = keyOf(d)}
+						{@const dayKey = getCalendarCivilDateKey(d)}
 						{@const allDayItems = allDayItemsByDay[dayKey] || []}
-						{@const timedGroups = groupTimedForDay(d)}
+						{@const timedGroups = groupTimedForDay(dayKey)}
 						{@const crowded =
-							allDayItems.length + timedGroups.reduce((count, group) => count + group.items.length, 0) >= 4}
+							allDayItems.length +
+								timedGroups.reduce((count, group) => count + group.items.length, 0) >=
+							4}
 						<div
-							class="day-cell {d.getDay() === 0 || d.getDay() === 6 ? 'is-weekend' : ''} {sameDay(
-								d,
-								now
-							)
-								? 'is-today'
-								: ''}"
+							class="day-cell"
+							class:is-weekend={d.getDay() === 0 || d.getDay() === 6}
+							class:is-today={dayKey === keyOf(now)}
 							data-date={dayKey}
 							data-crowded={crowded}
 						>
-							<CalendarDayDecoration date={d} {crowded} />
+							<CalendarDayDecoration
+								date={d}
+								{crowded}
+								hasBirthday={birthdayDateKeys.has(dayKey)}
+							/>
 							<div class="day-head">
 								{#if visibleIndex === 0 || d.getDate() === 1}
 									<span class="month-label"
@@ -881,7 +919,7 @@
 								{/each}
 							</div>
 							<div class="day-events-timed">
-								{#each timedGroups as grp (String(grp.mins) + keyOf(d))}
+								{#each timedGroups as grp (String(grp.mins) + dayKey)}
 									{@const grpIsCurrent = grp.items.some((x) => isCurrent(x))}
 									{@const grpIsPast = grp.items.every((x) => isPast(x))}
 									<div class="time-group">

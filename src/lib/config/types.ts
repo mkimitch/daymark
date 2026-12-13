@@ -48,6 +48,7 @@ export type CalEvent = {
 	calendarId?: string;
 	calendarName?: string;
 	allDay?: boolean;
+	isBirthday?: boolean;
 	rawStartYMD?: string | null;
 	rawEndYMD?: string | null;
 };

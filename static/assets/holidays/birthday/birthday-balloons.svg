@@ -1,0 +1,175 @@
+<svg id="birthday-reduced-motion" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 210" width="100%" height="100%" preserveAspectRatio="xMidYMin meet" aria-hidden="true" class="bday-svg birthday-balloons">
+	<style>
+		.birthday-balloons {
+			--bday-string: #dbd3c6;
+			--balloons-opacity: 0.94;
+		}
+
+		.balloons-root {
+			opacity: var(--balloons-opacity);
+		}
+
+		/* Asynchronous helium buoyancy (prime durations so balloons never lockstep) */
+		.bal-blue,
+		.bal-lemon,
+		.bal-coral {
+			transform-box: fill-box;
+			transform-origin: 50% 65%;
+		}
+
+		.bal-blue {
+			animation: bd-bob-a 7.3s ease-in-out infinite -1.9s;
+		}
+
+		.bal-lemon {
+			animation: bd-bob-b 6.7s ease-in-out infinite -3.7s;
+		}
+
+		.bal-coral {
+			animation: bd-bob-hero 5.9s ease-in-out infinite;
+		}
+
+		/* Delayed slack-string sway anchored at each balloon knot */
+		.str-blue {
+			transform-origin: 38px 81px;
+			animation: bd-string-sway 7.3s ease-in-out infinite -2.4s;
+		}
+
+		.str-lemon {
+			transform-origin: 70px 88px;
+			animation: bd-string-sway 6.7s ease-in-out infinite -4.2s;
+		}
+
+		.str-coral {
+			transform-origin: 53px 108px;
+			animation: bd-string-sway 5.9s ease-in-out infinite -0.45s;
+		}
+
+		@keyframes bd-bob-hero {
+			0%, 100% { transform: translate3d(0, 2px, 0) rotate(-1.5deg); }
+			50% { transform: translate3d(0, -3.5px, 0) rotate(1.4deg); }
+		}
+
+		@keyframes bd-bob-a {
+			0%, 100% { transform: translate3d(0, 2.5px, 0) rotate(-1.9deg); }
+			50% { transform: translate3d(0, -3px, 0) rotate(1.1deg); }
+		}
+
+		@keyframes bd-bob-b {
+			0%, 100% { transform: translate3d(0, -2.5px, 0) rotate(1.6deg); }
+			50% { transform: translate3d(0, 2.2px, 0) rotate(-1.4deg); }
+		}
+
+		@keyframes bd-string-sway {
+			0%, 100% { transform: rotate(-2.4deg); }
+			50% { transform: rotate(2.4deg); }
+		}
+
+		/* Keep a stable rest pose when this fragment is selected by the application. */
+		:root:target .bal-blue,
+		:root:target .bal-lemon,
+		:root:target .bal-coral,
+		:root:target .str-blue,
+		:root:target .str-lemon,
+		:root:target .str-coral {
+			animation: none !important;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.bal-blue,
+			.bal-lemon,
+			.bal-coral,
+			.str-blue,
+			.str-lemon,
+			.str-coral {
+				animation: none !important;
+			}
+		}
+	</style>
+
+	<defs>
+
+		<radialGradient id="bd-bal-blue-grad" cx="34%" cy="28%" r="72%">
+			<stop offset="0%" stop-color="#a8e0ff" />
+			<stop offset="30%" stop-color="#4ea8de" />
+			<stop offset="78%" stop-color="#2c6fa3" />
+			<stop offset="100%" stop-color="#1d4870" />
+		</radialGradient>
+
+		<radialGradient id="bd-bal-lemon-grad" cx="34%" cy="28%" r="72%">
+			<stop offset="0%" stop-color="#fff4bd" />
+			<stop offset="32%" stop-color="#ffd166" />
+			<stop offset="80%" stop-color="#e0982b" />
+			<stop offset="100%" stop-color="#a86219" />
+		</radialGradient>
+
+		<radialGradient id="bd-bal-coral-grad" cx="34%" cy="28%" r="72%">
+			<stop offset="0%" stop-color="#ffb8be" />
+			<stop offset="30%" stop-color="#f46d75" />
+			<stop offset="78%" stop-color="#c43d4e" />
+			<stop offset="100%" stop-color="#802336" />
+		</radialGradient>
+	</defs>
+
+	<g class="balloons-root">
+
+		<g id="balloon-cerulean" class="bal-blue">
+
+			<g class="str-blue">
+				<path d="M 38,81 C 32,102 43,122 36,144 C 31,158 37,168 34,176" fill="none" stroke="var(--bday-string)" stroke-width="1" stroke-opacity="0.52" stroke-linecap="round" />
+			</g>
+
+
+			<g transform="translate(34, 48) rotate(-8)">
+
+				<polygon points="-2.5,29.5 2.5,29.5 4.2,33.5 -4.2,33.5" fill="#2c6fa3" />
+				<ellipse cx="0" cy="29.6" rx="3" ry="1.2" fill="#1d4870" />
+
+				<path d="M 0,-26 C 15.5,-26 21.5,-12 20.5,2.5 C 19.5,16.5 8.5,26.5 0,29.5 C -8.5,26.5 -19.5,16.5 -20.5,2.5 C -21.5,-12 -15.5,-26 0,-26 Z" fill="url(#bd-bal-blue-grad)" fill-opacity="0.94" />
+
+				<path d="M -11,-14 C -14,-7 -14,0 -10.5,6" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-opacity="0.48" stroke-linecap="round" />
+				<circle cx="-7.5" cy="-18.5" r="1.5" fill="#ffffff" fill-opacity="0.58" />
+
+				<path d="M 11,15 C 14,11 16,6 16.5,1" fill="none" stroke="#bfe8ff" stroke-width="1.2" stroke-opacity="0.28" stroke-linecap="round" />
+			</g>
+		</g>
+
+
+		<g id="balloon-lemon" class="bal-lemon">
+
+			<g class="str-lemon">
+				<path d="M 70,88 C 76,108 66,128 73,149 C 77,162 71,172 74,180" fill="none" stroke="var(--bday-string)" stroke-width="1" stroke-opacity="0.52" stroke-linecap="round" />
+			</g>
+
+
+			<g transform="translate(74, 59) rotate(9)">
+				<polygon points="-2.3,26.5 2.3,26.5 3.8,30.2 -3.8,30.2" fill="#e0982b" />
+				<ellipse cx="0" cy="26.6" rx="2.7" ry="1.1" fill="#a86219" />
+				<path d="M 0,-23.5 C 14,-23.5 19.5,-10.5 18.5,2.5 C 17.5,15 7.5,24 0,26.5 C -7.5,24 -17.5,15 -18.5,2.5 C -19.5,-10.5 -14,-23.5 0,-23.5 Z" fill="url(#bd-bal-lemon-grad)" fill-opacity="0.93" />
+				<path d="M -9.5,-12.5 C -12.2,-6.2 -12.2,0 -9,5.2" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-opacity="0.54" stroke-linecap="round" />
+				<circle cx="-6.5" cy="-16.5" r="1.4" fill="#ffffff" fill-opacity="0.64" />
+				<path d="M 9.5,13.5 C 12.2,10 14,5.5 14.5,1" fill="none" stroke="#fff6cc" stroke-width="1.1" stroke-opacity="0.3" stroke-linecap="round" />
+			</g>
+		</g>
+
+
+		<g id="balloon-coral" class="bal-coral">
+
+			<g class="str-coral">
+				<path d="M 53,108 C 46,130 59,150 51,173 C 47,185 53,194 50,202" fill="none" stroke="var(--bday-string)" stroke-width="1.1" stroke-opacity="0.62" stroke-linecap="round" />
+			</g>
+
+
+			<g transform="translate(52, 74) rotate(-3)">
+				<polygon points="-2.7,31.5 2.7,31.5 4.5,35.5 -4.5,35.5" fill="#c43d4e" />
+				<ellipse cx="0" cy="31.6" rx="3.2" ry="1.3" fill="#802336" />
+				<path d="M 0,-28 C 17,-28 23.5,-13 22.5,3 C 21.5,18 9.5,28.5 0,31.5 C -9.5,28.5 -21.5,18 -22.5,3 C -23.5,-13 -17,-28 0,-28 Z" fill="url(#bd-bal-coral-grad)" fill-opacity="0.91" />
+
+				<path d="M -12,-15 C -15.5,-7.5 -15.5,0.5 -11.5,7" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-opacity="0.52" stroke-linecap="round" />
+				<circle cx="-8.2" cy="-20" r="1.7" fill="#ffffff" fill-opacity="0.62" />
+
+				<path d="M 12,16.5 C 15.5,12 17.5,6.5 18,1" fill="none" stroke="#ffd1d6" stroke-width="1.3" stroke-opacity="0.3" stroke-linecap="round" />
+			</g>
+		</g>
+	</g>
+</svg>

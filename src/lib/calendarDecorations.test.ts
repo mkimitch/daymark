@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+	getBirthdayDateKeys,
+	getCalendarCivilDateKey,
 	getCalendarDecoration,
 	getDiwaliIntensity,
+	isBirthdayOccurrence,
 	parseCalendarPreviewDate
 } from './calendarDecorations';
 import { resolveCalendarDisplayRange } from './calendarDisplay';
+import { filterSuppressedEvents } from './calendarSuppressions';
+import type { CalEvent } from './config/types';
 
 describe('calendar day decorations', () => {
 	it.each([
@@ -69,7 +74,7 @@ describe('calendar day decorations', () => {
 			weeks: 3,
 			anchor: 'rolling'
 		});
-		expect(range.days.map(getCalendarDecoration).filter(Boolean)).toEqual([
+		expect(range.days.map((date) => getCalendarDecoration(date)).filter(Boolean)).toEqual([
 			'halloween',
 			'diwali',
 			'diwali',
@@ -90,7 +95,7 @@ describe('calendar day decorations', () => {
 			weeks: 1,
 			anchor: 'rolling'
 		});
-		expect(range.days.map(getCalendarDecoration)).toEqual([
+		expect(range.days.map((date) => getCalendarDecoration(date))).toEqual([
 			null,
 			null,
 			null,
@@ -126,4 +131,99 @@ describe('calendar date preview', () => {
 		'ignores invalid preview input %s',
 		(value) => expect(parseCalendarPreviewDate(value)).toBeNull()
 	);
+});
+
+describe('birthday occurrences', () => {
+	it.each([
+		{ title: "🎂 Morgan's Birthday", allDay: true },
+		{ title: 'Morgan’s Birthday 🎂 🎈', allDay: true },
+		{ title: '🎂️ Ana-María’s Birthday 🎉', allDay: true },
+		{ title: 'James’ birthday', allDay: true },
+		{ title: "Mo's Birthday", allDay: true, eventType: 'default' },
+		{ title: 'Anniversary of birth', allDay: false, eventType: 'birthday' }
+	])('classifies $title', (event) => {
+		expect(isBirthdayOccurrence(event)).toBe(true);
+	});
+
+	it.each([
+		{ title: 'Birthday party', allDay: true },
+		{ title: "Morgan's birthday dinner", allDay: true },
+		{ title: "Morgan's Birthday", allDay: false },
+		{ title: "Morgan's Birthday", allDay: true, eventType: 'outOfOffice' },
+		{ title: "Morgan's Birthday", allDay: true, eventType: 'birthday', status: 'cancelled' },
+		{ title: "Cancelled: Morgan's Birthday", allDay: true }
+	])('excludes $title', (event) => {
+		expect(isBirthdayOccurrence(event)).toBe(false);
+	});
+
+	it('preserves civil dates, uses the calendar zone for instants, and deduplicates starts', () => {
+		const format = new Intl.DateTimeFormat('en-CA', {
+			timeZone: 'America/Chicago',
+			year: 'numeric',
+			month: '2-digit',
+			day: '2-digit'
+		});
+		const occurrence: CalEvent = {
+			title: "Morgan's birthday",
+			isBirthday: true,
+			allDay: true,
+			start: new Date('2026-11-01T00:00:00Z'),
+			rawStartYMD: '2026-11-01',
+			rawEndYMD: '2026-11-02'
+		};
+		const events: CalEvent[] = [
+			occurrence,
+			{ ...occurrence, calendarId: 'another-source' },
+			{ title: 'Birthday', isBirthday: true, start: new Date('2026-11-01T05:30:00Z') },
+			{ title: 'Birthday', isBirthday: true, start: new Date('2026-11-03T05:30:00Z') },
+			{ ...occurrence, start: new Date(NaN), rawStartYMD: '2026-11-03' },
+			{ ...occurrence, rawStartYMD: '2026-11-32' }
+		];
+		const keys = getBirthdayDateKeys(events, format.format);
+		expect([...keys]).toEqual(['2026-11-01', '2026-11-02']);
+		expect(keys.has(getCalendarCivilDateKey(new Date(2026, 10, 1)))).toBe(true);
+		expect(getBirthdayDateKeys([occurrence], format.format).has('2026-11-02')).toBe(false);
+	});
+
+	it('counts only the sources that survive existing calendar suppression', () => {
+		const hidden: CalEvent = {
+			title: "Morgan's Birthday",
+			start: new Date('2026-12-20T00:00:00Z'),
+			rawStartYMD: '2026-12-20',
+			isBirthday: true,
+			allDay: true,
+			calendarId: 'hidden'
+		};
+		const visible = { ...hidden, calendarId: 'visible' };
+		const calendars = new Map([
+			['hidden', { id: 'hidden' }],
+			['visible', { id: 'visible' }]
+		]);
+		const suppressions = [{ calendarId: 'hidden' }];
+		const keys = (events: CalEvent[]) =>
+			getBirthdayDateKeys(
+				filterSuppressedEvents(events, calendars, suppressions, new Date(), 'America/Chicago'),
+				() => '2026-12-20'
+			);
+		expect(keys([hidden]).size).toBe(0);
+		expect([...keys([hidden, visible])]).toEqual(['2026-12-20']);
+	});
+
+	it('resolves the birthday only on an eligible civil date without a holiday', () => {
+		const range = resolveCalendarDisplayRange(new Date(2026, 10, 23), {
+			weeks: 1,
+			anchor: 'rolling'
+		});
+		const keys = new Set(['2026-11-24', '2026-11-26']);
+		expect(
+			range.days.map((date) =>
+				getCalendarDecoration(date, {
+					hasBirthday: keys.has(getCalendarCivilDateKey(date))
+				})
+			)
+		).toEqual([null, 'birthday', null, 'thanksgiving', null, null, null]);
+		expect(getCalendarDecoration(new Date(2026, 9, 31), { hasBirthday: true })).toBe('halloween');
+		expect(getCalendarDecoration(new Date(2026, 10, 8), { hasBirthday: true })).toBe('diwali');
+		expect(getCalendarDecoration(new Date(NaN), { hasBirthday: true })).toBeNull();
+	});
 });

@@ -74,6 +74,34 @@ lighting state in development. Omit it to exercise actual sunrise/sunset transit
 Reload after changing either parameter. Production builds ignore the lighting override. Browser developer tools
 can emulate 1200 × 1920 and reduced motion without changing operating system settings.
 
+## Birthday decorations
+
+Daymark decorates the start date of a qualifying visible birthday occurrence, including
+future dates in the displayed calendar range. It uses the original civil date for
+date-only events and the calendar timezone for timestamps. Daymark's calendar
+suppressions apply before birthday detection. Multiple birthdays and duplicate
+sources share one decoration per column. Thanksgiving, Halloween, and Diwali keep
+their existing precedence on overlapping dates.
+
+An explicit birthday event type qualifies for both timed and all-day occurrences.
+When the feed supplies no specific type, Daymark recognizes all-day titles in the form
+`Morgan's Birthday`, including curly apostrophes and surrounding emoji. Cancelled
+occurrences and invalid original start dates are ineligible. Localized titles and other
+title formats can be missed by this fallback. OmniCal already stores birthday metadata
+for some Google events. A future OmniCal API change could expose it to Daymark.
+
+The birthday column uses external SVG images for bunting, balloons, candlelit cake and
+gifts, and confetti. Adaptive density simplifies crowded cells to dimmer bunting and a
+smaller cake. Short and narrow cells omit balloons and confetti. System reduced motion
+and `seasonMotion=off` select the same static artwork.
+
+- Run `yarn preview:birthday` for the real dashboard with fictional calendar data.
+- Add `&decorationDensity=full` or `&decorationDensity=reduced` to compare density, or add
+  `&seasonMotion=off` for a static preview.
+- Run `yarn test:birthday-decorations --capture` to verify the preview in Chromium and
+  write screenshots under `artifacts/demos/birthday/`. Add `--production` to exercise a
+  production build of the fixture. Set `DEMO_CHROMIUM_PATH` to use an installed browser.
+
 ## Extending
 
 Add a decoration identifier and registry entry, then add its artwork to the

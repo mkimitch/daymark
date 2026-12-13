@@ -1,0 +1,164 @@
+<svg id="birthday-reduced-motion" focusable="false" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" overflow="hidden" aria-hidden="true" class="bday-svg birthday-confetti">
+	<style>
+		.birthday-confetti {
+			--bday-cerulean: #4ea8de;
+			--bday-coral: #f46d75;
+			--bday-cream: #fff6e5;
+			--bday-lemon: #ffd166;
+			--bday-lilac: #a78bfa;
+			--bday-mint: #52d1a0;
+			--bday-tangerine: #ff9b54;
+			--confetti-opacity: 0.82;
+		}
+
+		.confetti-root {
+			opacity: var(--confetti-opacity);
+		}
+
+		/* Gravity-driven downward drift + side-to-side flutter + 3D paper tumble */
+		.c-fall {
+			animation: bd-confetti-fall var(--dur, 7.3s) linear infinite var(--delay, 0s);
+			transform-box: view-box;
+		}
+
+		/* Subtle warm glint for 2 tiny sparkles near lower candle zone */
+		.c-glint {
+			animation: bd-soft-glint var(--dur, 5.3s) ease-in-out infinite var(--delay, 0s);
+			transform-box: fill-box;
+			transform-origin: center;
+		}
+
+		@keyframes bd-confetti-fall {
+			0% {
+				opacity: 0;
+				transform: translate3d(0, -14px, 0) rotate(0deg) scaleX(1);
+			}
+			12% {
+				opacity: var(--peak, 0.88);
+				transform: translate3d(calc(var(--sway, 5%) * 0.5), calc(var(--drop, 24%) * 0.12), 0)
+					rotate(calc(var(--spin, 90deg) * 0.15)) scaleX(0.65);
+			}
+			38% {
+				opacity: var(--peak, 0.88);
+				transform: translate3d(calc(var(--sway, 5%) * -0.45), calc(var(--drop, 24%) * 0.38), 0)
+					rotate(calc(var(--spin, 90deg) * 0.45)) scaleX(1);
+			}
+			66% {
+				opacity: var(--peak, 0.84);
+				transform: translate3d(calc(var(--sway, 5%) * 0.7), calc(var(--drop, 24%) * 0.68), 0)
+					rotate(calc(var(--spin, 90deg) * 0.75)) scaleX(0.45);
+			}
+			88% {
+				opacity: calc(var(--peak, 0.88) * 0.4);
+				transform: translate3d(calc(var(--sway, 5%) * 0.15), calc(var(--drop, 24%) * 0.88), 0)
+					rotate(calc(var(--spin, 90deg) * 0.92)) scaleX(0.85);
+			}
+			100% {
+				opacity: 0;
+				transform: translate3d(calc(var(--sway, 5%) * -0.2), var(--drop, 24%), 0)
+					rotate(var(--spin, 90deg)) scaleX(1);
+			}
+		}
+
+		@keyframes bd-soft-glint {
+			0%, 100% { opacity: 0.2; transform: scale(0.75); }
+			50% { opacity: 0.85; transform: scale(1.1); }
+		}
+
+		/* Keep a stable rest pose when this fragment is selected by the application. */
+		:root:target .c-fall,
+		:root:target .c-glint {
+			animation: none !important;
+			opacity: 0.45;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.c-fall {
+				animation: none !important;
+				opacity: 0.45;
+			}
+			.c-glint {
+				animation: none !important;
+				opacity: 0.45;
+			}
+		}
+	</style>
+
+	<defs>
+
+		<rect id="bd-conf-rect" x="-3.2" y="-1.5" width="6.4" height="3" rx="0.7" />
+		<circle id="bd-conf-dot" cx="0" cy="0" r="2.1" />
+		<polygon id="bd-conf-tri" points="0,-3.2 3,2.4 -3,2.4" />
+		<path id="bd-conf-curl" d="M -3,-2 C -1,-3.5 1,0 3,-1.5" fill="none" stroke-width="1.6" stroke-linecap="round" />
+
+		<path id="bd-conf-star" d="M 0,-4 L 0.9,-0.9 L 4,0 L 0.9,0.9 L 0,4 L -0.9,0.9 L -4,0 L -0.9,-0.9 Z" fill="var(--bday-lemon)" />
+	</defs>
+
+	<g class="confetti-root">
+
+		<svg x="10%" y="14%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -1.1s; --drop: min(98px, 28%); --dur: 6.7s; --peak: 0.86; --spin: 120deg; --sway: 5%;">
+				<use href="#bd-conf-rect" fill="var(--bday-coral)" />
+			</g>
+		</svg>
+		<svg x="88%" y="12%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -3.4s; --drop: min(105px, 28%); --dur: 7.9s; --peak: 0.84; --spin: -135deg; --sway: -5.5%;">
+				<use href="#bd-conf-tri" fill="var(--bday-lemon)" />
+			</g>
+		</svg>
+		<svg x="22%" y="18%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -4.9s; --drop: min(88px, 25%); --dur: 8.3s; --peak: 0.78; --spin: 90deg; --sway: -4%;">
+				<use href="#bd-conf-dot" fill="var(--bday-mint)" />
+			</g>
+		</svg>
+		<svg x="78%" y="20%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -0.6s; --drop: min(94px, 25%); --dur: 6.1s; --peak: 0.82; --spin: -110deg; --sway: 4.5%;">
+				<use href="#bd-conf-curl" stroke="var(--bday-cerulean)" />
+			</g>
+		</svg>
+
+
+		<svg x="8%" y="40%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -2.7s; --drop: min(118px, 26%); --dur: 9.7s; --peak: 0.84; --spin: 150deg; --sway: 6%;">
+				<use href="#bd-conf-rect" fill="var(--bday-lilac)" />
+			</g>
+		</svg>
+		<svg x="92%" y="38%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -5.2s; --drop: min(124px, 26%); --dur: 10.3s; --peak: 0.82; --spin: -140deg; --sway: -6%;">
+				<use href="#bd-conf-rect" fill="var(--bday-tangerine)" />
+			</g>
+		</svg>
+		<svg x="16%" y="56%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -1.8s; --drop: min(96px, 21%); --dur: 7.3s; --peak: 0.78; --spin: 105deg; --sway: -4.5%;">
+				<use href="#bd-conf-curl" stroke="var(--bday-lemon)" />
+			</g>
+		</svg>
+		<svg x="84%" y="54%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -4.1s; --drop: min(102px, 22%); --dur: 8.9s; --peak: 0.8; --spin: -95deg; --sway: 5%;">
+				<use href="#bd-conf-dot" fill="var(--bday-coral)" />
+			</g>
+		</svg>
+
+
+		<svg x="11%" y="70%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -6.1s; --drop: min(74px, 17%); --dur: 11.3s; --peak: 0.76; --spin: 130deg; --sway: 4%;">
+				<use href="#bd-conf-tri" fill="var(--bday-cerulean)" />
+			</g>
+		</svg>
+		<svg x="89%" y="68%" width="100%" height="100%" overflow="visible">
+			<g class="c-fall" style="--delay: -2.2s; --drop: min(78px, 19%); --dur: 5.9s; --peak: 0.8; --spin: -115deg; --sway: -4%;">
+				<use href="#bd-conf-rect" fill="var(--bday-mint)" />
+			</g>
+		</svg>
+		<svg x="24%" y="76%" width="100%" height="100%" overflow="visible">
+			<g class="c-glint" style="--delay: -1.3s; --dur: 4.7s;">
+				<use href="#bd-conf-star" transform="scale(0.85)" />
+			</g>
+		</svg>
+		<svg x="77%" y="74%" width="100%" height="100%" overflow="visible">
+			<g class="c-glint" style="--delay: -3.1s; --dur: 5.3s;">
+				<use href="#bd-conf-star" transform="scale(0.75)" />
+			</g>
+		</svg>
+	</g>
+</svg>

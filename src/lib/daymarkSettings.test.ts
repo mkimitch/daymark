@@ -69,6 +69,27 @@ describe('Daymark settings', () => {
 		expect(simplifiedDecoration('full', crowded, 'thanksgiving')).toBe(false);
 		expect(simplifiedDecoration('reduced', crowded, 'halloween')).toBe(true);
 	});
+	it('inherits density and honors preview and motion overrides for birthdays', () => {
+		const source = parseInstallationSettings({
+			version: 1,
+			global: { density: 'full' },
+			decorations: { birthday: { density: 'reduced' } }
+		});
+		expect(resolveSettings(undefined, 'birthday', params).density).toBe('adaptive');
+		expect(resolveSettings(source, 'birthday', params)).toMatchObject({
+			density: 'reduced',
+			motionAllowed: true
+		});
+		expect(
+			resolveSettings(
+				source,
+				'birthday',
+				new URLSearchParams('decorationDensity=full&seasonMotion=off')
+			)
+		).toMatchObject({ density: 'full', motionAllowed: false });
+		expect(simplifiedDecoration('adaptive', true, 'birthday')).toBe(true);
+		expect(simplifiedDecoration('full', true, 'birthday')).toBe(false);
+	});
 	it('reads on reload, validates versions and never writes preview values', async () => {
 		const dir = await mkdtemp(join(tmpdir(), 'daymark-settings-'));
 		const path = join(dir, 'settings.json');

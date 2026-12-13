@@ -94,3 +94,64 @@ export const fixtureFor = (name, scene = scenes[name]) => {
 		'/api/server-sysinfo': {}
 	};
 };
+
+export const birthdayPreviewDate = '2026-11-23';
+
+export const birthdayFixture = (weeks = 1) => {
+	const fixture = fixtureFor('birthday', {
+		date: birthdayPreviewDate,
+		anchor: birthdayPreviewDate,
+		events: []
+	});
+	fixture['/api/calendar-config'].calendarDisplay.weeks = weeks;
+	fixture['/api/calendar-config'].calendarSuppressions = [{ calendarId: 'demo-paused' }];
+	fixture['/api/calendars'].push(
+		{ id: 'demo-family', name: 'Family', color: '#c6a0ff' },
+		{ id: 'demo-paused', name: 'Paused calendar', color: '#93bdb0' }
+	);
+	const events = [];
+	const add = (title, start, end, options = {}) =>
+		events.push({
+			id: `demo-birthday-${events.length}`,
+			calendarId: 'demo-celebrations',
+			title,
+			start,
+			end,
+			...options
+		});
+	const allDay = (title, day, next, options) => add(title, day, next, { allDay: true, ...options });
+	const timed = (title, day, time, options) => {
+		const start = `${day}T${time}:00-06:00`;
+		add(title, start, new Date(Date.parse(start) + 45 * 60_000).toISOString(), options);
+	};
+	allDay('🎂 Morgan’s Birthday', '2026-11-24', '2026-11-25', { recurrence: { isRecurring: true } });
+	allDay('Morgan’s Birthday', '2026-11-24', '2026-11-25', { calendarId: 'demo-family' });
+	allDay("Parker's Birthday 🎈", '2026-11-24', '2026-11-25', { calendarId: 'demo-family' });
+	allDay("Avery's Birthday", '2026-11-25T00:00:00-06:00', '2026-11-26T00:00:00-06:00');
+	allDay("Jordan's Birthday", '2026-11-26', '2026-11-27');
+	allDay("Casey's Birthday", '2026-11-27', '2026-11-28', { calendarId: 'demo-paused' });
+	allDay("Drew's Birthday", '2026-11-23', '2026-11-24', { status: 'cancelled' });
+	allDay("Riley's Birthday", '2026-11-31', '2026-12-02');
+	add('Invalid start', 'invalid', undefined, { eventType: 'birthday' });
+	add('Invalid timestamp', '2026-11-31T09:00:00-06:00', undefined, { eventType: 'birthday' });
+	add('Remy', '2026-11-29T05:30:00Z', '2026-11-29T06:15:00Z', { eventType: 'birthday' });
+	allDay("Quinn's Birthday", '2026-11-30T00:00:00-06:00');
+	timed('Neighborhood walk', '2026-11-24', '09:15', { calendarId: 'demo-plans' });
+	for (const [time, title] of [
+		['07:30', 'Piano practice'],
+		['09:15', 'Pick up groceries'],
+		['11:30', 'Lunch with friends'],
+		['14:00', 'Library visit'],
+		['16:30', 'Swim lesson'],
+		['18:45', 'Dinner at home']
+	])
+		timed(title, '2026-11-25', time, { calendarId: 'demo-plans' });
+	timed('Put the pie in the oven', '2026-11-26', '10:00');
+	timed('Thanksgiving lunch', '2026-11-26', '13:30');
+	timed('Birthday party', '2026-11-29', '14:00');
+	add("Taylor's Birthday", '2026-11-29T00:00:00-06:00', '2026-11-30T00:00:00-06:00', {
+		allDay: false
+	});
+	fixture['/api/calendar'].events = events;
+	return fixture;
+};

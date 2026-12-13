@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fixtureFor, scenes, selectScenes } from './fixtures.mjs';
+import { birthdayFixture, fixtureFor, scenes, selectScenes } from './fixtures.mjs';
 
 test('scene selection rejects typos instead of recording the wrong holiday', () => {
 	assert.deepEqual(selectScenes([]), ['halloween', 'diwali']);
@@ -50,4 +50,18 @@ test('main celebrations have the specified dates and Diwali retains its uncrowde
 	);
 	assert.equal(main.length, 3);
 	assert(main.some((event) => event.title === 'Diya Lighting'));
+});
+
+test('birthday preview exercises recurrence, cancellation, suppression, and timed classification', () => {
+	const fixture = birthdayFixture(3);
+	const { events, zone } = fixture['/api/calendar'];
+	assert.equal(zone, 'America/Chicago');
+	assert.equal(fixture['/api/calendar-config'].calendarDisplay.weeks, 3);
+	assert(events.some((event) => event.recurrence?.isRecurring));
+	assert(events.some((event) => event.status === 'cancelled'));
+	assert(events.some((event) => event.calendarId === 'demo-paused'));
+	assert(events.some((event) => event.eventType === 'birthday' && !event.allDay));
+	const calendarIds = new Set(fixture['/api/calendars'].map((calendar) => calendar.id));
+	assert(events.every((event) => calendarIds.has(event.calendarId)));
+	assert.equal(new Set(events.map((event) => event.id)).size, events.length);
 });

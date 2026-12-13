@@ -4,13 +4,18 @@
 	import { simplifiedDecoration } from '$lib/config/daymarkSettings';
 	import { onMount } from 'svelte';
 	import { useSolarLighting } from '$lib/solarLightingContext';
+	import BirthdayDecoration from './BirthdayDecoration.svelte';
 	import HalloweenPumpkins from './HalloweenPumpkins.svelte';
 	import DiwaliDecoration from './DiwaliDecoration.svelte';
 	import ThanksgivingDecoration from './ThanksgivingDecoration.svelte';
 	import { getCalendarDecoration, getDiwaliIntensity } from '$lib/calendarDecorations';
 
-	let { date, crowded = false }: { date: Date; crowded?: boolean } = $props();
-	const decoration = $derived(getCalendarDecoration(date));
+	let {
+		date,
+		crowded = false,
+		hasBirthday = false
+	}: { date: Date; crowded?: boolean; hasBirthday?: boolean } = $props();
+	const decoration = $derived(getCalendarDecoration(date, { hasBirthday }));
 	const getSettings = useSettings();
 	const settings = $derived(getSettings(decoration));
 	const simplified = $derived(simplifiedDecoration(settings.density, crowded, decoration));
@@ -45,6 +50,8 @@
 				groundPeckStyle={settings.groundPeckStyle}
 				motionAllowed={settings.motionAllowed}
 			/>
+		{:else if decoration === 'birthday'}
+			<BirthdayDecoration {simplified} motionAllowed={settings.motionAllowed} />
 		{:else if decoration === 'halloween'}
 			<svg class="web" viewBox="0 0 100 100" fill="none" focusable="false">
 				<g stroke="currentColor" stroke-width="0.8">
@@ -139,6 +146,22 @@
 			&::after {
 				background: none;
 				transition: none;
+			}
+		}
+
+		&[data-decoration='birthday'] {
+			--holiday-color: oklch(79% 0.11 345);
+			--frame-day: 0.22;
+
+			background: linear-gradient(
+				165deg,
+				oklch(71% 0.12 318 / 10%),
+				transparent 47%,
+				oklch(80% 0.12 63 / 7%)
+			);
+
+			&::after {
+				content: none;
 			}
 		}
 

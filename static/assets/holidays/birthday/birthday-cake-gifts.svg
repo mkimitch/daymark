@@ -1,0 +1,444 @@
+<svg id="birthday-reduced-motion" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 320 130" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true" class="bday-svg birthday-cake-gifts">
+	<style>
+		.birthday-cake-gifts {
+			--bday-cerulean: #4ea8de;
+			--bday-coral: #f46d75;
+			--bday-cream: #fff6e5;
+			--bday-lemon: #ffd166;
+			--bday-lilac: #a78bfa;
+			--bday-mint: #52d1a0;
+			--bday-tangerine: #ff9b54;
+			--candle-glow-opacity: 0.9;
+		}
+
+		/* Independent asynchronous candle flames (varied prime periods) */
+		.flame-1,
+		.flame-2,
+		.flame-3,
+		.flame-4,
+		.flame-5 {
+			transform-box: fill-box;
+			transform-origin: 50% calc(100% - 1px);
+		}
+
+		/* Shorter candles flicker gently; taller candles have a slightly livelier sway */
+		.flame-1 { animation: bd-flame-calm 2.9s ease-in-out infinite -0.5s; }
+		.flame-2 { animation: bd-flame-lively 2.3s ease-in-out infinite -1.1s; }
+		.flame-3 { animation: bd-flame-hero 2.7s ease-in-out infinite; }
+		.flame-4 { animation: bd-flame-lively 1.9s ease-in-out infinite -0.8s; }
+		.flame-5 { animation: bd-flame-calm 3.7s ease-in-out infinite -2.2s; }
+
+		/* Matching candlelight halos &amp; warm bounce highlights on frosting/gifts */
+		.halo-1,
+		.halo-2,
+		.halo-3,
+		.halo-4,
+		.halo-5,
+		.candle-bounce {
+			opacity: var(--candle-glow-opacity);
+		}
+
+		.halo-1 { animation: bd-halo-pulse 2.9s ease-in-out infinite -0.5s; }
+		.halo-2 { animation: bd-halo-pulse 2.3s ease-in-out infinite -1.1s; }
+		.halo-3 { animation: bd-halo-pulse 2.7s ease-in-out infinite; }
+		.halo-4 { animation: bd-halo-pulse 1.9s ease-in-out infinite -0.8s; }
+		.halo-5 { animation: bd-halo-pulse 3.7s ease-in-out infinite -2.2s; }
+
+		.candle-bounce {
+			animation: bd-bounce-pulse 2.7s ease-in-out infinite;
+		}
+
+		@keyframes bd-flame-calm {
+			0%, 100% { transform: scale(1, 1) skewX(0deg); }
+			45% { transform: scale(0.97, 1.05) skewX(-1.4deg); }
+			78% { transform: scale(1.03, 0.97) skewX(1.1deg); }
+		}
+
+		@keyframes bd-flame-lively {
+			0%, 100% { transform: scale(1, 1) skewX(0deg); }
+			28% { transform: scale(0.94, 1.08) skewX(-2.2deg); }
+			60% { transform: scale(1.04, 0.95) skewX(1.9deg); }
+			84% { transform: scale(0.98, 1.04) skewX(-0.8deg); }
+		}
+
+		@keyframes bd-flame-hero {
+			0%, 100% { transform: scale(1, 1) skewX(0deg); }
+			32% { transform: scale(0.95, 1.09) skewX(1.7deg); }
+			64% { transform: scale(1.03, 0.96) skewX(-2.1deg); }
+			86% { transform: scale(0.99, 1.03) skewX(0.9deg); }
+		}
+
+		@keyframes bd-halo-pulse {
+			0%, 100% { opacity: calc(var(--candle-glow-opacity) * 0.78); }
+			50% { opacity: var(--candle-glow-opacity); }
+		}
+
+		@keyframes bd-bounce-pulse {
+			0%, 100% { opacity: calc(var(--candle-glow-opacity) * 0.74); }
+			50% { opacity: var(--candle-glow-opacity); }
+		}
+
+		/* Keep a stable rest pose when this fragment is selected by the application. */
+		:root:target .flame-1,
+		:root:target .flame-2,
+		:root:target .flame-3,
+		:root:target .flame-4,
+		:root:target .flame-5,
+		:root:target .halo-1,
+		:root:target .halo-2,
+		:root:target .halo-3,
+		:root:target .halo-4,
+		:root:target .halo-5,
+		:root:target .candle-bounce {
+			animation: none !important;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.flame-1,
+			.flame-2,
+			.flame-3,
+			.flame-4,
+			.flame-5,
+			.halo-1,
+			.halo-2,
+			.halo-3,
+			.halo-4,
+			.halo-5,
+			.candle-bounce {
+				animation: none !important;
+			}
+		}
+	</style>
+
+	<defs>
+
+		<linearGradient id="bd-cake-edge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#000000" />
+			<stop offset="14%" stop-color="#ffffff" />
+			<stop offset="86%" stop-color="#ffffff" />
+			<stop offset="100%" stop-color="#000000" />
+		</linearGradient>
+		<mask id="bd-cake-edge-mask">
+			<rect x="0" y="0" width="320" height="124" fill="url(#bd-cake-edge-grad)" />
+		</mask>
+
+
+		<radialGradient id="bd-cake-ambient-pool" cx="49%" cy="46%">
+			<stop offset="0%" stop-color="#ffd166" stop-opacity="0.34" />
+			<stop offset="45%" stop-color="#ff9b54" stop-opacity="0.13" />
+			<stop offset="100%" stop-color="#4b2e39" stop-opacity="0" />
+		</radialGradient>
+
+
+		<radialGradient id="bd-cake-flame-halo" cx="50%" cy="50%" r="50%">
+			<stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.62" />
+			<stop offset="45%" stop-color="#ffad42" stop-opacity="0.22" />
+			<stop offset="100%" stop-color="#f46d75" stop-opacity="0" />
+		</radialGradient>
+
+
+		<radialGradient id="bd-cake-table-glow" cx="50%" cy="50%" r="50%">
+			<stop offset="0%" stop-color="#ffd166" stop-opacity="0.26" />
+			<stop offset="60%" stop-color="#ff9b54" stop-opacity="0.08" />
+			<stop offset="100%" stop-color="#000000" stop-opacity="0" />
+		</radialGradient>
+
+
+		<radialGradient id="bd-cake-top-bounce" cx="50%" cy="50%" r="50%">
+			<stop offset="0%" stop-color="#ffe9a8" stop-opacity="0.58" />
+			<stop offset="100%" stop-color="#ff9b54" stop-opacity="0" />
+		</radialGradient>
+
+
+		<linearGradient id="bd-cake-berry-tier" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#e36d8c" />
+			<stop offset="60%" stop-color="#b8466a" />
+			<stop offset="100%" stop-color="#7a2a47" />
+		</linearGradient>
+
+		<linearGradient id="bd-cake-vanilla-tier" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#fff8eb" />
+			<stop offset="65%" stop-color="#f2dec8" />
+			<stop offset="100%" stop-color="#d4b59c" />
+		</linearGradient>
+
+		<linearGradient id="bd-cake-drip-cream" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#fffaf0" />
+			<stop offset="100%" stop-color="#edd9c4" />
+		</linearGradient>
+
+		<linearGradient id="bd-cake-drip-berry" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#ff94ab" />
+			<stop offset="100%" stop-color="#d45071" />
+		</linearGradient>
+
+		<linearGradient id="bd-cake-plate" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#f5ede2" />
+			<stop offset="100%" stop-color="#c2b3a3" />
+		</linearGradient>
+
+
+		<linearGradient id="bd-cake-gift-mint" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#60d9ab" />
+			<stop offset="100%" stop-color="#2c8c6e" />
+		</linearGradient>
+
+		<linearGradient id="bd-cake-gift-coral" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#f78188" />
+			<stop offset="100%" stop-color="#ba3c4c" />
+		</linearGradient>
+
+		<linearGradient id="bd-cake-gift-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#66b8eb" />
+			<stop offset="100%" stop-color="#2b6b9e" />
+		</linearGradient>
+
+		<linearGradient id="bd-cake-gift-lilac" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="#b9a0ff" />
+			<stop offset="100%" stop-color="#6c50b8" />
+		</linearGradient>
+
+
+		<linearGradient id="bd-cake-flame-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+			<stop offset="0%" stop-color="#f46d75" />
+			<stop offset="32%" stop-color="#ff9b54" />
+			<stop offset="78%" stop-color="#ffe18a" />
+			<stop offset="100%" stop-color="#ffffff" />
+		</linearGradient>
+
+		<g id="bd-cake-flame-unit">
+			<path d="M 0,1 C -4.2,-2.2 -4.6,-9.2 0,-15 C 4.6,-9.2 4.2,-2.2 0,1 Z" fill="url(#bd-cake-flame-grad)" />
+			<path d="M 0,0.4 C -2.4,-1.6 -2.4,-6.8 0,-10.8 C 2.4,-6.8 2.4,-1.6 0,0.4 Z" fill="#ffe49e" />
+			<path d="M 0,0 C -1.2,-1.1 -1.2,-4.4 0,-7 C 1.2,-4.4 1.2,-1.1 0,0 Z" fill="#ffffff" />
+		</g>
+	</defs>
+
+
+	<g mask="url(#bd-cake-edge-mask)">
+		<rect class="candle-bounce" x="0" y="0" width="320" height="124" fill="url(#bd-cake-ambient-pool)" />
+
+		<line x1="14" y1="115.5" x2="306" y2="115.5" stroke="#e6d6c3" stroke-width="0.9" stroke-opacity="0.24" />
+	</g>
+
+
+	<ellipse class="candle-bounce" cx="156" cy="116" rx="76" ry="6.5" fill="url(#bd-cake-table-glow)" />
+
+
+	<g id="gifts-left">
+
+		<ellipse cx="67" cy="116" rx="34" ry="3.2" fill="#000000" fill-opacity="0.28" />
+
+
+		<g>
+			<rect x="42" y="85" width="30" height="30" rx="2" fill="url(#bd-cake-gift-mint)" />
+
+			<g fill="#ffffff" fill-opacity="0.28">
+				<circle cx="48" cy="92" r="1.4" />
+				<circle cx="65" cy="92" r="1.4" />
+				<circle cx="48" cy="103" r="1.4" />
+				<circle cx="65" cy="103" r="1.4" />
+				<circle cx="52" cy="110" r="1.4" />
+				<circle cx="63" cy="110" r="1.4" />
+			</g>
+
+			<rect x="42" y="85" width="6" height="30" rx="1" fill="#000000" fill-opacity="0.14" />
+
+			<rect x="40" y="81" width="34" height="5" rx="1.2" fill="#7be8be" />
+			<rect x="40" y="85" width="34" height="1.2" fill="#000000" fill-opacity="0.16" />
+
+			<rect x="54.5" y="81" width="5" height="34" fill="var(--bday-coral)" />
+			<path d="M 57,81 C 50.5,74.5 46,77 48.5,81 Z" fill="#ff8f96" />
+			<path d="M 57,81 C 63.5,74.5 68,77 65.5,81 Z" fill="var(--bday-coral)" />
+			<rect x="55" y="79" width="4" height="2.4" rx="1" fill="#ffb8be" />
+
+			<rect class="candle-bounce" x="70.5" y="81.5" width="2.2" height="33" rx="1" fill="#ffe18a" fill-opacity="0.34" />
+		</g>
+
+
+		<g transform="translate(86, 105) rotate(5)">
+			<rect x="-11" y="-10" width="22" height="20" rx="1.8" fill="url(#bd-cake-gift-coral)" />
+
+			<g fill="#ffffff" fill-opacity="0.18">
+				<rect x="-8" y="-10" width="2.2" height="20" />
+				<rect x="5.8" y="-10" width="2.2" height="20" />
+			</g>
+			<rect x="-12" y="-13" width="24" height="3.8" rx="1" fill="#ff949b" />
+			<rect x="-2" y="-13" width="4" height="23" fill="var(--bday-cream)" />
+			<path d="M 0,-13 C -4.5,-17.5 -7.5,-15.5 -5.5,-13 Z M 0,-13 C 4.5,-17.5 7.5,-15.5 5.5,-13 Z" fill="var(--bday-cream)" />
+
+			<rect class="candle-bounce" x="9.2" y="-12.5" width="2" height="22" rx="1" fill="#ffe49e" fill-opacity="0.45" />
+		</g>
+	</g>
+
+
+	<g id="gifts-right">
+
+		<ellipse cx="244" cy="116" rx="30" ry="3.2" fill="#000000" fill-opacity="0.28" />
+
+
+		<g>
+			<rect x="222" y="91" width="44" height="24" rx="2" fill="url(#bd-cake-gift-blue)" />
+
+			<g fill="#ffffff" fill-opacity="0.15">
+				<rect x="227" y="91" width="3" height="24" />
+				<rect x="234" y="91" width="3" height="24" />
+				<rect x="251" y="91" width="3" height="24" />
+				<rect x="258" y="91" width="3" height="24" />
+			</g>
+
+			<rect x="258" y="91" width="8" height="24" rx="1" fill="#000000" fill-opacity="0.15" />
+
+			<rect x="220" y="87" width="48" height="4.8" rx="1.2" fill="#82ccf7" />
+			<rect x="220" y="90.8" width="48" height="1.2" fill="#000000" fill-opacity="0.16" />
+
+			<rect x="241" y="87" width="6" height="28" fill="var(--bday-lemon)" />
+
+			<rect class="candle-bounce" x="221.2" y="87.5" width="2.4" height="27" rx="1" fill="#ffe49e" fill-opacity="0.42" />
+		</g>
+
+
+		<g transform="translate(245, 79) rotate(-4)">
+			<rect x="-10" y="-7.5" width="20" height="15" rx="1.6" fill="url(#bd-cake-gift-lilac)" />
+			<rect x="-11" y="-10" width="22" height="3.2" rx="1" fill="#d0bdff" />
+			<rect x="-1.8" y="-10" width="3.6" height="17.5" fill="var(--bday-mint)" />
+			<path d="M 0,-10 C -4.2,-14.5 -7,-12.5 -5,-10 Z M 0,-10 C 4.2,-14.5 7,-12.5 5,-10 Z" fill="#78e8be" />
+
+			<rect class="candle-bounce" x="-10.2" y="-9.5" width="1.8" height="16.5" rx="0.8" fill="#ffe49e" fill-opacity="0.38" />
+		</g>
+	</g>
+
+
+	<g id="birthday-cake-hero">
+
+		<circle class="halo-1" cx="138" cy="34" r="18" fill="url(#bd-cake-flame-halo)" />
+		<circle class="halo-2" cx="147" cy="28" r="22" fill="url(#bd-cake-flame-halo)" />
+		<circle class="halo-3" cx="156" cy="23" r="26" fill="url(#bd-cake-flame-halo)" />
+		<circle class="halo-4" cx="165" cy="30" r="21" fill="url(#bd-cake-flame-halo)" />
+		<circle class="halo-5" cx="174" cy="33" r="18" fill="url(#bd-cake-flame-halo)" />
+
+
+		<ellipse cx="156" cy="116" rx="46" ry="3.5" fill="#000000" fill-opacity="0.3" />
+
+
+		<path d="M 138,115.5 L 174,115.5 L 167,109.5 L 145,109.5 Z" fill="#b8a898" />
+		<rect x="104" y="106" width="104" height="4.2" rx="2.1" fill="url(#bd-cake-plate)" />
+
+
+		<rect x="114" y="80" width="84" height="26" rx="3" fill="url(#bd-cake-berry-tier)" />
+
+		<rect x="114" y="80" width="12" height="26" rx="2" fill="#000000" fill-opacity="0.12" />
+		<rect x="186" y="80" width="12" height="26" rx="2" fill="#000000" fill-opacity="0.14" />
+
+
+		<path d="M 114,80 L 198,80 L 198,85.5 C 194,88.5 191,84 187.5,87.5 C 184,91 180.5,84.5 176.5,86.5 C 172.5,89 169,83.5 164.5,88 C 160,91.5 156,84.5 151.5,87 C 147,90 143,84 138.5,87.5 C 134,91 130.5,84.5 126,86.5 C 122,88.5 118,84 114,86 Z" fill="url(#bd-cake-drip-cream)" />
+
+
+		<g fill="#f5e6d3">
+			<circle cx="118" cy="105" r="2.2" />
+			<circle cx="124.5" cy="105" r="2.2" />
+			<circle cx="131" cy="105" r="2.2" />
+			<circle cx="137.5" cy="105" r="2.2" />
+			<circle cx="144" cy="105" r="2.2" />
+			<circle cx="150.5" cy="105" r="2.2" />
+			<circle cx="157" cy="105" r="2.2" />
+			<circle cx="163.5" cy="105" r="2.2" />
+			<circle cx="170" cy="105" r="2.2" />
+			<circle cx="176.5" cy="105" r="2.2" />
+			<circle cx="183" cy="105" r="2.2" />
+			<circle cx="189.5" cy="105" r="2.2" />
+			<circle cx="194.5" cy="105" r="2" />
+		</g>
+
+
+		<g stroke-linecap="round" stroke-width="1.4">
+			<line x1="124" y1="95" x2="126.5" y2="96.5" stroke="var(--bday-lemon)" />
+			<line x1="136" y1="98" x2="138" y2="96" stroke="var(--bday-mint)" />
+			<line x1="149" y1="94.5" x2="151.5" y2="96" stroke="var(--bday-cerulean)" />
+			<line x1="163" y1="97.5" x2="165" y2="95.5" stroke="var(--bday-lemon)" />
+			<line x1="176" y1="95" x2="178.5" y2="96.5" stroke="var(--bday-cream)" />
+			<line x1="186" y1="98" x2="188" y2="96.2" stroke="var(--bday-mint)" />
+		</g>
+
+
+		<rect x="128" y="56" width="56" height="24" rx="2.8" fill="url(#bd-cake-vanilla-tier)" />
+		<rect x="128" y="56" width="8" height="24" rx="2" fill="#000000" fill-opacity="0.06" />
+		<rect x="176" y="56" width="8" height="24" rx="2" fill="#000000" fill-opacity="0.08" />
+
+
+		<path d="M 128,56 L 184,56 L 184,61 C 180.5,63.5 178,60 175,63.5 C 172,66.5 168.5,60.5 165,62.5 C 161.5,65 158,60 154.5,64 C 151,67 147.5,60.5 144,63 C 140.5,65.5 137,60 133.5,62.5 C 131,64 129.5,61 128,62 Z" fill="url(#bd-cake-drip-berry)" />
+
+
+		<ellipse class="candle-bounce" cx="156" cy="57" rx="28" ry="5.5" fill="url(#bd-cake-top-bounce)" />
+
+
+		<g stroke-linecap="round" stroke-width="1.4">
+			<line x1="137" y1="71" x2="139" y2="72.8" stroke="var(--bday-coral)" />
+			<line x1="147" y1="73.5" x2="149.2" y2="71.8" stroke="var(--bday-cerulean)" />
+			<line x1="156" y1="70.5" x2="156" y2="73" stroke="var(--bday-tangerine)" />
+			<line x1="164" y1="73" x2="166.2" y2="71.2" stroke="var(--bday-mint)" />
+			<line x1="174" y1="71.2" x2="176" y2="72.8" stroke="var(--bday-lilac)" />
+		</g>
+
+
+		<g id="cake-candles">
+
+			<line x1="138" y1="41" x2="138" y2="43.5" stroke="#4a3731" stroke-width="0.9" />
+			<rect x="136" y="43" width="4" height="13" rx="1" fill="#fff6e5" />
+			<path d="M 136,46 L 140,48 M 136,50.5 L 140,52.5" stroke="var(--bday-coral)" stroke-width="1.3" />
+			<g transform="translate(138, 41) scale(0.86)">
+				<g class="flame-1">
+					<use href="#bd-cake-flame-unit" />
+				</g>
+			</g>
+
+
+			<line x1="147" y1="35" x2="147" y2="37.5" stroke="#4a3731" stroke-width="0.9" />
+			<rect x="145" y="37" width="4" height="19" rx="1" fill="var(--bday-cerulean)" />
+			<rect x="145.6" y="37.5" width="1.1" height="18" rx="0.5" fill="#ffffff" fill-opacity="0.32" />
+			<g transform="translate(147, 35) scale(0.95)">
+				<g class="flame-2">
+					<use href="#bd-cake-flame-unit" />
+				</g>
+			</g>
+
+
+			<line x1="156" y1="30" x2="156" y2="32.5" stroke="#4a3731" stroke-width="1" />
+			<rect x="153.8" y="32" width="4.4" height="24" rx="1.1" fill="#fff6e5" />
+			<path d="M 153.8,35.5 L 158.2,37.8 M 153.8,40.5 L 158.2,42.8 M 153.8,45.5 L 158.2,47.8 M 153.8,50.5 L 158.2,52.8" stroke="var(--bday-tangerine)" stroke-width="1.35" />
+			<g transform="translate(156, 30) scale(1.08)">
+				<g class="flame-3">
+					<use href="#bd-cake-flame-unit" />
+				</g>
+			</g>
+
+
+			<line x1="165" y1="37" x2="165" y2="39.5" stroke="#4a3731" stroke-width="0.9" />
+			<rect x="163" y="39" width="4" height="17" rx="1" fill="var(--bday-mint)" />
+			<rect x="163.6" y="39.5" width="1.1" height="16" rx="0.5" fill="#ffffff" fill-opacity="0.32" />
+			<g transform="translate(165, 37) scale(0.92)">
+				<g class="flame-4">
+					<use href="#bd-cake-flame-unit" />
+				</g>
+			</g>
+
+
+			<line x1="174" y1="40" x2="174" y2="42.5" stroke="#4a3731" stroke-width="0.9" />
+			<rect x="172" y="42" width="4" height="14" rx="1" fill="#fff6e5" />
+			<path d="M 172,45.5 L 176,47.5 M 172,50 L 176,52" stroke="var(--bday-lilac)" stroke-width="1.3" />
+			<g transform="translate(174, 40) scale(0.86)">
+				<g class="flame-5">
+					<use href="#bd-cake-flame-unit" />
+				</g>
+			</g>
+		</g>
+	</g>
+
+
+	<g id="fallen-confetti" opacity="0.72">
+		<rect x="30" y="113.5" width="4.5" height="2" rx="0.6" fill="var(--bday-lemon)" transform="rotate(-12 32 114)" />
+		<circle cx="101" cy="114.5" r="1.5" fill="var(--bday-cerulean)" />
+		<rect x="211" y="113.8" width="4.2" height="1.9" rx="0.6" fill="var(--bday-coral)" transform="rotate(14 213 114)" />
+		<circle cx="276" cy="114.5" r="1.4" fill="var(--bday-mint)" />
+		<rect x="284" y="113.5" width="4" height="1.8" rx="0.6" fill="var(--bday-lilac)" transform="rotate(-18 286 114)" />
+	</g>
+</svg>

@@ -13,8 +13,9 @@
 	let {
 		date,
 		crowded = false,
-		hasBirthday = false
-	}: { date: Date; crowded?: boolean; hasBirthday?: boolean } = $props();
+		hasBirthday = false,
+		animateBirthday = false
+	}: { date: Date; crowded?: boolean; hasBirthday?: boolean; animateBirthday?: boolean } = $props();
 	const decoration = $derived(getCalendarDecoration(date, { hasBirthday }));
 	const getSettings = useSettings();
 	const settings = $derived(getSettings(decoration));
@@ -51,7 +52,7 @@
 				motionAllowed={settings.motionAllowed}
 			/>
 		{:else if decoration === 'birthday'}
-			<BirthdayDecoration {simplified} motionAllowed={settings.motionAllowed} />
+			<BirthdayDecoration {simplified} motionAllowed={animateBirthday && settings.motionAllowed} />
 		{:else if decoration === 'halloween'}
 			<svg class="web" viewBox="0 0 100 100" fill="none" focusable="false">
 				<g stroke="currentColor" stroke-width="0.8">

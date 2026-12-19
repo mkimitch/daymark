@@ -11,6 +11,23 @@ import { readInstallationSettings } from './server/daymarkSettings';
 
 const params = new URLSearchParams();
 describe('Daymark settings', () => {
+	it('loads birthday-only allowlists and distinguishes omitted lists from empty lists', () => {
+		const source = parseInstallationSettings({
+			version: 1,
+			global: { calendarIds: ['global'] },
+			decorations: {
+				birthday: { calendarIds: [' family ', 'family', 42], eventTitles: [] },
+				halloween: { calendarIds: ['other'] }
+			}
+		});
+		expect(resolveSettings(source, 'birthday', params).birthdayFilters).toEqual({
+			calendarIds: ['family'],
+			eventTitles: []
+		});
+		expect(resolveSettings(undefined, 'birthday', params).birthdayFilters).toBeUndefined();
+		expect(resolveSettings(source, 'halloween', params).birthdayFilters).toBeUndefined();
+		expect(source.decorations?.halloween).toEqual({});
+	});
 	it('inherits by field and isolates the decoration and preview layers', () => {
 		const source = parseInstallationSettings({
 			version: 1,

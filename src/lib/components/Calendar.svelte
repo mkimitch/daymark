@@ -1,10 +1,12 @@
 <script lang="ts">
 	import {
+		getAnimatedBirthdayDateKey,
 		getBirthdayDateKeys,
 		getCalendarCivilDateKey,
 		isBirthdayOccurrence,
 		parseCalendarPreviewDate
 	} from '$lib/calendarDecorations';
+	import { useSettings } from '$lib/settingsContext';
 	import CalendarDayDecoration from './CalendarDayDecoration.svelte';
 	import { MERGE_ALLDAY_DUPLICATES, mergeAllDayDuplicates } from '$lib/calendarMerge';
 	import { parseCalendarConfigPayload } from '$lib/calendarConfigPayload';
@@ -108,7 +110,13 @@
 		});
 
 	let keyFormatter = $derived(createKeyFormatter(timeZone));
-	const birthdayDateKeys = $derived(getBirthdayDateKeys(renderEvents, keyFormatter.format));
+	const getSettings = useSettings();
+	const birthdayDateKeys = $derived(
+		getBirthdayDateKeys(renderEvents, keyFormatter.format, getSettings('birthday').birthdayFilters)
+	);
+	const animatedBirthdayDateKey = $derived(
+		getAnimatedBirthdayDateKey(visibleDays, birthdayDateKeys, keyFormatter.format(now))
+	);
 	let lastDayKey = '';
 	$effect(() => {
 		lastDayKey = keyFormatter.format(now);
@@ -830,6 +838,7 @@
 								date={d}
 								{crowded}
 								hasBirthday={birthdayDateKeys.has(dayKey)}
+								animateBirthday={dayKey === animatedBirthdayDateKey}
 							/>
 							<div class="day-head">
 								{#if visibleIndex === 0 || d.getDate() === 1}

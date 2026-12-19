@@ -72,6 +72,9 @@ export const parseCalendarPreviewDate = (value: string | null): Date | null => {
 		: null;
 };
 
+const normalizeBirthdayTitle = (title: string) =>
+	normalizeTitle(title.replace(/[\uFE0E\uFE0F\u200D]/g, '')).replaceAll('’', "'");
+
 export const isBirthdayOccurrence = ({
 	title,
 	allDay,
@@ -84,10 +87,7 @@ export const isBirthdayOccurrence = ({
 	status?: unknown;
 }): boolean => {
 	if (typeof title !== 'string') return false;
-	const normalized = normalizeTitle(title.replace(/[\uFE0E\uFE0F\u200D]/g, '')).replaceAll(
-		'’',
-		"'"
-	);
+	const normalized = normalizeBirthdayTitle(title);
 	if (
 		(typeof status === 'string' && status.trim().toLowerCase() === 'cancelled') ||
 		/^cancelled\s*:/.test(normalized)
@@ -98,14 +98,23 @@ export const isBirthdayOccurrence = ({
 	return allDay && /\p{L}(?:'s|s') birthday$/u.test(normalized);
 };
 
+export type BirthdayFilters = {
+	calendarIds?: readonly string[];
+	eventTitles?: readonly string[];
+};
+
 export const getBirthdayDateKeys = (
 	events: readonly CalEvent[],
-	formatInstantDateKey: (date: Date) => string
+	formatInstantDateKey: (date: Date) => string,
+	filters?: BirthdayFilters
 ): ReadonlySet<string> => {
 	const dates = new Set<string>();
+	const titles = filters?.eventTitles?.map(normalizeBirthdayTitle);
 	for (const event of events) {
 		if (!event.isBirthday || !(event.start instanceof Date) || !Number.isFinite(+event.start))
 			continue;
+		if (filters?.calendarIds && !filters.calendarIds.includes(event.calendarId ?? '')) continue;
+		if (titles && !titles.includes(normalizeBirthdayTitle(event.title))) continue;
 		if (event.rawStartYMD) {
 			if (parseCalendarPreviewDate(event.rawStartYMD)) dates.add(event.rawStartYMD);
 		} else {
@@ -113,4 +122,17 @@ export const getBirthdayDateKeys = (
 		}
 	}
 	return dates;
+};
+
+export const getAnimatedBirthdayDateKey = (
+	visibleDays: readonly Date[],
+	birthdayDateKeys: ReadonlySet<string>,
+	todayKey: string
+): string | undefined => {
+	const eligible = visibleDays
+		.map((date) => ({ date, key: getCalendarCivilDateKey(date) }))
+		.filter(({ date, key }) =>
+			birthdayDateKeys.has(key) && getCalendarDecoration(date, { hasBirthday: true }) === 'birthday'
+		);
+	return (eligible.find(({ key }) => key >= todayKey) ?? eligible.at(-1))?.key;
 };

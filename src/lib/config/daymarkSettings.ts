@@ -1,4 +1,8 @@
-import { decorationIds, type CalendarDecoration } from '../calendarDecorations';
+import {
+	decorationIds,
+	type BirthdayFilters,
+	type CalendarDecoration
+} from '../calendarDecorations';
 
 const densityOptions = ['adaptive', 'full', 'reduced'] as const;
 export type Density = (typeof densityOptions)[number];
@@ -57,7 +61,9 @@ type Overrides = {
 export type InstallationSettings = {
 	version: 1;
 	global?: Overrides;
-	decorations?: Partial<Record<CalendarDecoration, Overrides>>;
+	decorations?: Partial<Record<CalendarDecoration, Overrides>> & {
+		birthday?: Overrides & BirthdayFilters;
+	};
 };
 
 const record = (v: unknown): v is Record<string, unknown> =>
@@ -66,6 +72,14 @@ const isDensity = (v: unknown): v is Density => densityOptions.some((option) => 
 const isPeckStyle = (v: unknown): v is GroundPeckStyle => peckStyles.some((option) => option === v);
 const bounded = (v: unknown, bounds: { min: number; max: number }): v is number =>
 	typeof v === 'number' && Number.isInteger(v) && v >= bounds.min && v <= bounds.max;
+const parseStringList = (value: unknown): string[] | undefined => {
+	if (!Array.isArray(value)) return undefined;
+	const values = value
+		.filter((item): item is string => typeof item === 'string')
+		.map((item) => item.trim())
+		.filter(Boolean);
+	return [...new Set(values)];
+};
 
 // Emit only registered public fields. A bad field cannot erase valid siblings or inherited values.
 const parseOverrides = (raw: unknown, allowMotions: boolean): Overrides => {
@@ -107,6 +121,16 @@ export const parseInstallationSettings = (raw: unknown): InstallationSettings =>
 			if (id in raw.decorations)
 				decorations[id] = parseOverrides(raw.decorations[id], id === 'thanksgiving');
 		}
+		const birthday = raw.decorations.birthday;
+		if (record(birthday)) {
+			const calendarIds = parseStringList(birthday.calendarIds);
+			const eventTitles = parseStringList(birthday.eventTitles);
+			decorations.birthday = {
+				...decorations.birthday,
+				...(calendarIds && { calendarIds }),
+				...(eventTitles && { eventTitles })
+			};
+		}
 	}
 	return { version: 1, global: parseOverrides(raw.global, true), decorations };
 };
@@ -136,7 +160,15 @@ export const resolveSettings = (
 			...local?.motions?.[id]
 		};
 	}
-	return { density, groundPeckStyle, turkey, motionAllowed: params.get('seasonMotion') !== 'off' };
+	const birthdayFilters: BirthdayFilters | undefined =
+		decoration === 'birthday' ? installation?.decorations?.birthday : undefined;
+	return {
+		density,
+		groundPeckStyle,
+		turkey,
+		birthdayFilters,
+		motionAllowed: params.get('seasonMotion') !== 'off'
+	};
 };
 
 export const simplifiedDecoration = (

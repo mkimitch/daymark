@@ -134,6 +134,9 @@ try {
 		assert.equal(await normalArt.locator('.balloons').isVisible(), true);
 		assert.equal(await normalArt.locator('.confetti').isVisible(), true);
 		assert((await sources(normalArt)).every((url) => url.endsWith('.svg')));
+		for (const staticArt of [crowdedArt, await ready(page, '2026-11-28')]) {
+			assert((await sources(staticArt)).every((url) => url.endsWith('#birthday-reduced-motion')));
+		}
 		await page.evaluate(() => document.fonts.ready);
 		const event = cell(page, normal).locator('.event-title').first();
 		const position = await event.boundingBox();

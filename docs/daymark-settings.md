@@ -24,6 +24,12 @@ Application defaults are adaptive density and five enabled turkey motions. This 
 
 The four-item crowding calculation stays on the calendar cell. Density controls the artwork underneath the events. Full richness still respects the short-cell constraints and Diwali festival progression. Halloween's adaptive artwork retains its original layers; explicit reduced density hides the bats and ghost.
 
+## Birthday decorations
+
+Under `decorations.birthday`, set `calendarIds` to the source calendar IDs returned by `/api/calendars`. To select particular birthdays within those calendars, also set `eventTitles` to the full event titles. Titles are compared without case, surrounding emoji, or apostrophe-style differences. Both lists must match when both are present. An omitted list accepts any value, and an empty list disables birthday decorations. These settings affect decoration only. The original events stay visible.
+
+Daymark animates today's eligible birthday first. When there is none today, it uses the next eligible date in view, or the most recent visible birthday if all have passed. Other eligible birthdays use static artwork. Existing holiday precedence, system reduced motion, and `seasonMotion=off` still apply.
+
 ## Future administration
 
 The typed registry in `src/lib/config/daymarkSettings.ts` supplies labels, categories, supported scopes, enumerated options, numeric bounds, and defaults. An editor can display selects for density and ground-peck style, a checkbox per motion, and millisecond fields for duration and the ordered interval endpoints. Show the stored sparse override alongside its inherited effective value. “Use inherited” removes the field. The resolver and Svelte layout context supply effective values for rendering.

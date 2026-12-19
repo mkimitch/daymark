@@ -45,6 +45,13 @@ Regenerate both with `yarn demos:generate`. See the
 [capture and export guide](docs/holiday-animation-demos.md) for setup, individual
 scenes and social media exports.
 
+## Birthday decorations
+
+![Balloons and confetti animate over a birthday column, with a simpler cake and bunting on the busier day next to it](./docs/media/demos/birthday.webp)
+
+See the [still image](./docs/media/demos/birthday-poster.png) or the
+[birthday showcase](docs/media/birthday-showcase/README.md) for the social videos and capture instructions.
+
 ## Project architecture
 
 | Layer                | Responsibility                                                                 | Key files                                                             |

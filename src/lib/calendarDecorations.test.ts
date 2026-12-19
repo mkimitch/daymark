@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	getAnimatedBirthdayDateKey,
 	getBirthdayDateKeys,
 	getCalendarCivilDateKey,
 	getCalendarDecoration,
@@ -10,6 +11,33 @@ import {
 import { resolveCalendarDisplayRange } from './calendarDisplay';
 import { filterSuppressedEvents } from './calendarSuppressions';
 import type { CalEvent } from './config/types';
+
+it('intersects birthday calendar and title filters without filtering calendar events', () => {
+	const start = new Date(2026, 11, 20);
+	const events: CalEvent[] = [
+		{ title: '🎂 Morgan’s Birthday 🎈', start, calendarId: 'family', isBirthday: true },
+		{ title: "Morgan's Birthday", start, calendarId: 'other', isBirthday: true },
+		{ title: "Avery's Birthday", start: new Date(2026, 11, 21), calendarId: 'family', isBirthday: true }
+	];
+	const birthdayKeys = (entries: CalEvent[]) =>
+		getBirthdayDateKeys(entries, getCalendarCivilDateKey, {
+			calendarIds: ['family'],
+			eventTitles: ["Morgan's birthday"]
+		});
+	expect([...birthdayKeys(events)]).toEqual(['2026-12-20']);
+	expect(birthdayKeys(events.slice(1)).size).toBe(0);
+	expect(getBirthdayDateKeys(events, getCalendarCivilDateKey, { calendarIds: [] }).size).toBe(0);
+});
+
+it('animates one visible birthday, preferring today and skipping holidays', () => {
+	const days = [25, 26, 27].map((day) => new Date(2026, 10, day));
+	const keys = new Set(['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27']);
+	expect(getAnimatedBirthdayDateKey(days, keys, '2026-11-24')).toBe('2026-11-25');
+	expect(getAnimatedBirthdayDateKey(days, keys, '2026-11-25')).toBe('2026-11-25');
+	expect(getAnimatedBirthdayDateKey(days, keys, '2026-11-26')).toBe('2026-11-27');
+	expect(getAnimatedBirthdayDateKey(days, keys, '2026-11-28')).toBe('2026-11-27');
+	expect(getAnimatedBirthdayDateKey([days[1]], keys, '2026-11-26')).toBeUndefined();
+});
 
 describe('calendar day decorations', () => {
 	it.each([

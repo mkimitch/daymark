@@ -1,0 +1,165 @@
+<svg id="christmas-reduced-motion" focusable="false" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" overflow="hidden" aria-hidden="true" class="xmas-svg xmas-day-sparkles">
+  <style>
+    .xmas-day-sparkles {
+      --xd-amber: oklab(0.8145 0.0178 0.1663);
+      --xd-champagne: oklab(0.9817 -0.0011 0.0257);
+      --xd-gold: oklab(0.8959 -0.0026 0.1393);
+      --xd-sparkle-opacity: 0.9;
+    }
+
+    .xd-spk-root {
+      opacity: var(--xd-sparkle-opacity);
+    }
+
+    /* Static rest pose for floating motes and twinkling glints */
+    .xd-mote-float {
+      opacity: 0.5;
+      transform: translate3d(0, calc(var(--rise, -68px) * 0.35), 0);
+    }
+
+    .xd-glint-a,
+    .xd-glint-b,
+    .xd-glint-c {
+      opacity: 0.75;
+    }
+
+    /* Opt in to motion; reduced-motion and static targets keep the calm rest pose. */
+    @media (prefers-reduced-motion: no-preference) {
+      :root:not(:target) .xd-mote-float {
+        animation: xd-mote-rise var(--dur, 7.9s) linear infinite var(--delay, 0s);
+        will-change: transform, opacity;
+      }
+
+      :root:not(:target) .xd-glint-a {
+        animation: xd-glint-twinkle 3.7s ease-in-out infinite var(--delay, 0s);
+      }
+
+      :root:not(:target) .xd-glint-b {
+        animation: xd-glint-twinkle 4.9s ease-in-out infinite var(--delay, 0s);
+      }
+
+      :root:not(:target) .xd-glint-c {
+        animation: xd-glint-twinkle 6.1s ease-in-out infinite var(--delay, 0s);
+      }
+    }
+
+    @keyframes xd-mote-rise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+      }
+      18% {
+        opacity: var(--peak, 0.88);
+        transform: translate3d(calc(var(--arc, 0px) * 0.28), calc(var(--rise, -68px) * 0.18), 0);
+      }
+      50% {
+        opacity: var(--peak, 0.88);
+        transform: translate3d(calc(var(--arc, 0px) * 0.72), calc(var(--rise, -68px) * 0.5), 0);
+      }
+      82% {
+        opacity: calc(var(--peak, 0.88) * 0.36);
+        transform: translate3d(calc(var(--arc, 0px) * 0.95), calc(var(--rise, -68px) * 0.82), 0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--arc, 0px), var(--rise, -68px), 0);
+      }
+    }
+
+    @keyframes xd-glint-twinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <defs>
+    
+    <radialGradient id="xd-spk-mote-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="oklab(1 0 0)" stop-opacity="0.98" />
+      <stop offset="40%" stop-color="oklab(0.9181 -0.0035 0.1123)" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="oklab(0.8145 0.0178 0.1663)" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="xd-spk-star-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="oklab(0.9759 -0.0059 0.0444)" stop-opacity="0.68" />
+      <stop offset="48%" stop-color="oklab(0.8959 -0.0026 0.1393)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="oklab(0.8145 0.0178 0.1663)" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <g id="xd-spk-mote-md">
+      <circle cx="0" cy="0" r="4" fill="url(#xd-spk-mote-grad)" />
+      <circle cx="0" cy="0" r="1.15" fill="var(--xd-champagne)" />
+    </g>
+
+    <g id="xd-spk-mote-sm">
+      <circle cx="0" cy="0" r="2.8" fill="url(#xd-spk-mote-grad)" />
+      <circle cx="0" cy="0" r="0.85" fill="var(--xd-champagne)" />
+    </g>
+
+    
+    <g id="xd-spk-star-lg">
+      <circle cx="0" cy="0" r="7" fill="url(#xd-spk-star-glow)" />
+      <path d="M 0,-7.5 Q 0.55,-0.55 7.5,0 Q 0.55,0.55 0,7.5 Q -0.55,0.55 -7.5,0 Q -0.55,-0.55 0,-7.5 Z" fill="var(--xd-gold)" />
+      <circle cx="0" cy="0" r="1.1" fill="oklab(1 0 0)" />
+    </g>
+
+    <g id="xd-spk-star-sm">
+      <circle cx="0" cy="0" r="4.6" fill="url(#xd-spk-star-glow)" />
+      <path d="M 0,-4.8 Q 0.36,-0.36 4.8,0 Q 0.36,0.36 0,4.8 Q -0.36,0.36 -4.8,0 Q -0.36,-0.36 0,-4.8 Z" fill="var(--xd-champagne)" />
+      <circle cx="0" cy="0" r="0.7" fill="oklab(1 0 0)" />
+    </g>
+  </defs>
+
+  <g class="xd-spk-root">
+    
+    <g class="xd-glint-a" style="--delay: -0.9s;">
+      <use href="#xd-spk-star-sm" x="13%" y="25%" />
+    </g>
+    <g class="xd-glint-b" style="--delay: -2.4s;">
+      <use href="#xd-spk-star-lg" x="87%" y="23%" />
+    </g>
+    <g class="xd-glint-c" style="--delay: -1.7s;">
+      <use href="#xd-spk-star-lg" x="9%" y="47%" />
+    </g>
+    <g class="xd-glint-a" style="--delay: -3.1s;">
+      <use href="#xd-spk-star-sm" x="91%" y="51%" />
+    </g>
+    <g class="xd-glint-b" style="--delay: -0.5s;">
+      <use href="#xd-spk-star-sm" x="18%" y="73%" />
+    </g>
+    <g class="xd-glint-c" style="--delay: -4.2s;">
+      <use href="#xd-spk-star-lg" x="83%" y="71%" />
+    </g>
+
+    
+    
+    <g class="xd-mote-float" style="--arc: -9px; --delay: -1.3s; --dur: 6.7s; --peak: 0.88; --rise: -68px;">
+      <use href="#xd-spk-mote-md" x="11%" y="84%" />
+    </g>
+    <g class="xd-mote-float" style="--arc: 9px; --delay: -3.8s; --dur: 7.9s; --peak: 0.86; --rise: -74px;">
+      <use href="#xd-spk-mote-md" x="89%" y="83%" />
+    </g>
+    <g class="xd-mote-float" style="--arc: 6px; --delay: -5.1s; --dur: 8.3s; --peak: 0.78; --rise: -62px;">
+      <use href="#xd-spk-mote-sm" x="21%" y="80%" />
+    </g>
+    <g class="xd-mote-float" style="--arc: -7px; --delay: -2.2s; --dur: 7.1s; --peak: 0.8; --rise: -64px;">
+      <use href="#xd-spk-mote-sm" x="79%" y="79%" />
+    </g>
+
+    
+    <g class="xd-mote-float" style="--arc: 8px; --delay: -4.4s; --dur: 9.7s; --peak: 0.82; --rise: -78px;">
+      <use href="#xd-spk-mote-md" x="8%" y="62%" />
+    </g>
+    <g class="xd-mote-float" style="--arc: -8px; --delay: -0.7s; --dur: 8.9s; --peak: 0.84; --rise: -76px;">
+      <use href="#xd-spk-mote-md" x="92%" y="61%" />
+    </g>
+    <g class="xd-mote-float" style="--arc: 0px; --delay: -2.9s; --dur: 7.3s; --peak: 0.76; --rise: -54px;">
+      <use href="#xd-spk-mote-sm" x="15%" y="40%" />
+    </g>
+    <g class="xd-mote-float" style="--arc: 5px; --delay: -6.2s; --dur: 9.1s; --peak: 0.78; --rise: -58px;">
+      <use href="#xd-spk-mote-sm" x="85%" y="38%" />
+    </g>
+  </g>
+</svg>

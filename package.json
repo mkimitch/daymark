@@ -29,6 +29,8 @@
 		"demos:diwali": "yarn demos:capture diwali && yarn demos:encode diwali",
 		"preview:birthday": "node scripts/demos/birthday.mjs --serve",
 		"test:birthday-decorations": "node scripts/demos/birthday.mjs",
+		"preview:christmas": "node scripts/demos/christmas.mjs --serve",
+		"test:christmas-decorations": "node scripts/demos/christmas.mjs",
 		"preview:thanksgiving": "node scripts/demos/thanksgiving.mjs --serve",
 		"test:decorations": "node scripts/demos/thanksgiving.mjs",
 		"test:demos": "node --test scripts/demos/*.test.mjs"

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { page } from '$app/state';
+
 	type Props = {
 		src: string;
 		loop?: boolean;
@@ -13,7 +15,11 @@
 	$effect(() => {
 		const target = container;
 		const path = src;
-		const options = { loop, autoplay };
+		const renderer = page.url.searchParams.get('weatherRenderer') === 'canvas' ? 'canvas' : 'svg';
+		const options = {
+			loop,
+			autoplay: autoplay && page.url.searchParams.get('weatherMotion') !== 'off'
+		};
 		if (!target) return;
 
 		let active = true;
@@ -22,7 +28,7 @@
 			if (!active) return;
 			const animation = lottie.loadAnimation({
 				container: target,
-				renderer: 'svg',
+				renderer,
 				...options,
 				path
 			});
@@ -43,7 +49,8 @@
 ></div>
 
 <style>
-	.lottie-icon :global(svg) {
+	.lottie-icon :global(svg),
+	.lottie-icon :global(canvas) {
 		display: block;
 		height: 100%;
 		width: 100%;

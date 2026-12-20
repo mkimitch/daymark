@@ -155,3 +155,58 @@ export const birthdayFixture = (weeks = 1) => {
 	fixture['/api/calendar'].events = events;
 	return fixture;
 };
+
+export const christmasPreviewDate = '2026-12-21';
+
+export const christmasFixture = ({ weeks = 1, crowded = false } = {}) => {
+	const fixture = fixtureFor('christmas', {
+		date: christmasPreviewDate,
+		anchor: christmasPreviewDate,
+		events: []
+	});
+	fixture['/api/calendar-config'].calendarDisplay.weeks = weeks;
+	fixture['/api/calendars'].push({ id: 'demo-family', name: 'Family', color: '#c6a0ff' });
+	const events = [];
+	const add = (title, start, end, options = {}) =>
+		events.push({
+			id: `demo-christmas-${events.length}`,
+			calendarId: 'demo-celebrations',
+			title,
+			start,
+			end,
+			...options
+		});
+	const allDay = (title, day, next, options) => add(title, day, next, { allDay: true, ...options });
+	const timed = (title, day, time, options) => {
+		const start = `${day}T${time}:00-06:00`;
+		add(title, start, new Date(Date.parse(start) + 45 * 60_000).toISOString(), options);
+	};
+	if (weeks === 1 && !crowded) {
+		for (const [time, title] of [
+			['08:00', 'Drop off Mail'],
+			['10:00', 'Grocery Run'],
+			['12:30', 'Lunch with Neighbors'],
+			['15:00', 'Pick up Packages'],
+			['17:00', 'Winter Walk'],
+			['19:00', 'Holiday Movie']
+		])
+			timed(title, '2026-12-21', time, { calendarId: 'demo-plans' });
+	}
+	timed('Morning Walk', '2026-12-23', '09:00', { calendarId: 'demo-plans' });
+	timed('Wrap Last Gifts', '2026-12-23', '17:30', { calendarId: 'demo-plans' });
+	allDay("Morgan's Birthday", '2026-12-24', '2026-12-25', { calendarId: 'demo-family' });
+	timed('Bake Sugar Cookies', '2026-12-24', '14:00');
+	timed('Candlelight Service', '2026-12-24', '19:00');
+	allDay('Christmas Day', '2026-12-25', '2026-12-26');
+	timed('Open Presents', '2026-12-25', '08:30');
+	timed('Christmas Dinner', '2026-12-25', '17:00');
+	if (crowded) {
+		timed('Prep Hot Cocoa', '2026-12-24', '16:00', { calendarId: 'demo-plans' });
+		timed('Holiday Lights Drive', '2026-12-24', '20:30', { calendarId: 'demo-plans' });
+		timed('Family Video Call', '2026-12-25', '11:00', { calendarId: 'demo-plans' });
+		timed('Board Games', '2026-12-25', '14:30', { calendarId: 'demo-plans' });
+	}
+	timed('Boxing Day Brunch', '2026-12-26', '10:30', { calendarId: 'demo-plans' });
+	fixture['/api/calendar'].events = events;
+	return fixture;
+};

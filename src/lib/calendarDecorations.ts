@@ -1,7 +1,14 @@
 import { normalizeTitle } from './calendarMerge';
 import type { CalEvent } from './config/types';
 
-export const decorationIds = ['halloween', 'diwali', 'thanksgiving', 'birthday'] as const;
+export const decorationIds = [
+	'halloween',
+	'diwali',
+	'thanksgiving',
+	'christmas-eve',
+	'christmas-day',
+	'birthday'
+] as const;
 export type CalendarDecoration = (typeof decorationIds)[number];
 export type DiwaliIntensity = 'subtle' | 'full' | 'moderate';
 
@@ -39,7 +46,11 @@ const calendarDecorations: ReadonlyArray<{
 	month: number;
 	day: number;
 	decoration: CalendarDecoration;
-}> = [{ month: 10, day: 31, decoration: 'halloween' }];
+}> = [
+	{ month: 10, day: 31, decoration: 'halloween' },
+	{ month: 12, day: 24, decoration: 'christmas-eve' },
+	{ month: 12, day: 25, decoration: 'christmas-day' }
+];
 
 // Calendar columns are local civil dates, also used for their day/month headings.
 // Do not convert them to UTC (or reinterpret them in the feed's timezone).

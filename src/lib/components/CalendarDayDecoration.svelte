@@ -5,6 +5,8 @@
 	import { onMount } from 'svelte';
 	import { useSolarLighting } from '$lib/solarLightingContext';
 	import BirthdayDecoration from './BirthdayDecoration.svelte';
+	import ChristmasDayDecoration from './ChristmasDayDecoration.svelte';
+	import ChristmasEveDecoration from './ChristmasEveDecoration.svelte';
 	import HalloweenPumpkins from './HalloweenPumpkins.svelte';
 	import DiwaliDecoration from './DiwaliDecoration.svelte';
 	import ThanksgivingDecoration from './ThanksgivingDecoration.svelte';
@@ -51,6 +53,10 @@
 				groundPeckStyle={settings.groundPeckStyle}
 				motionAllowed={settings.motionAllowed}
 			/>
+		{:else if decoration === 'christmas-eve'}
+			<ChristmasEveDecoration {isNight} {simplified} motionAllowed={settings.motionAllowed} />
+		{:else if decoration === 'christmas-day'}
+			<ChristmasDayDecoration {isNight} {simplified} motionAllowed={settings.motionAllowed} />
 		{:else if decoration === 'birthday'}
 			<BirthdayDecoration {simplified} motionAllowed={animateBirthday && settings.motionAllowed} />
 		{:else if decoration === 'halloween'}
@@ -148,6 +154,32 @@
 				background: none;
 				transition: none;
 			}
+		}
+
+		&[data-decoration='christmas-eve'] {
+			--holiday-color: oklab(0.76 -0.0155 -0.058);
+			--frame-day: 0.35;
+			--frame-night: 0.72;
+
+			background: linear-gradient(
+				180deg,
+				oklab(0.16 -0.0063 -0.0446 / 0.72) 0%,
+				oklab(0.14 -0.0012 -0.035 / 0.44) 68%,
+				oklab(0.18 -0.0104 -0.0386 / 0.68) 100%
+			);
+		}
+
+		&[data-decoration='christmas-day'] {
+			--holiday-color: oklab(0.8 0.0136 0.1293);
+			--frame-day: 0.38;
+			--frame-night: 0.74;
+
+			background: linear-gradient(
+				180deg,
+				oklab(0.18 -0.0365 0.0163 / 0.72) 0%,
+				oklab(0.155 -0.0263 0.0096 / 0.42) 65%,
+				oklab(0.19 0.0318 0.0318 / 0.68) 100%
+			);
 		}
 
 		&[data-decoration='birthday'] {

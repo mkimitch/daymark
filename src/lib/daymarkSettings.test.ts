@@ -82,9 +82,41 @@ describe('Daymark settings', () => {
 	it.each([false, true])('density policy preserves the raw crowded value %s', (crowded) => {
 		expect(simplifiedDecoration('adaptive', crowded, 'diwali')).toBe(crowded);
 		expect(simplifiedDecoration('adaptive', crowded, 'thanksgiving')).toBe(crowded);
+		expect(simplifiedDecoration('adaptive', crowded, 'christmas-eve')).toBe(crowded);
+		expect(simplifiedDecoration('adaptive', crowded, 'christmas-day')).toBe(crowded);
 		expect(simplifiedDecoration('adaptive', crowded, 'halloween')).toBe(false);
 		expect(simplifiedDecoration('full', crowded, 'thanksgiving')).toBe(false);
+		expect(simplifiedDecoration('full', crowded, 'christmas-eve')).toBe(false);
+		expect(simplifiedDecoration('full', crowded, 'christmas-day')).toBe(false);
 		expect(simplifiedDecoration('reduced', crowded, 'halloween')).toBe(true);
+		expect(simplifiedDecoration('reduced', crowded, 'christmas-eve')).toBe(true);
+		expect(simplifiedDecoration('reduced', crowded, 'christmas-day')).toBe(true);
+	});
+	it('inherits density and honors preview and motion overrides for Christmas decorations', () => {
+		const source = parseInstallationSettings({
+			version: 1,
+			global: { density: 'full' },
+			decorations: {
+				'christmas-eve': { density: 'reduced', groundPeckStyle: 'double' },
+				'christmas-day': { density: 'adaptive' }
+			}
+		});
+		expect(source.decorations?.['christmas-eve']).toEqual({ density: 'reduced' });
+		expect(resolveSettings(source, 'christmas-eve', params)).toMatchObject({
+			density: 'reduced',
+			motionAllowed: true
+		});
+		expect(resolveSettings(source, 'christmas-day', params)).toMatchObject({
+			density: 'adaptive',
+			motionAllowed: true
+		});
+		expect(
+			resolveSettings(
+				source,
+				'christmas-eve',
+				new URLSearchParams('decorationDensity=full&seasonMotion=off')
+			)
+		).toMatchObject({ density: 'full', motionAllowed: false });
 	});
 	it('inherits density and honors preview and motion overrides for birthdays', () => {
 		const source = parseInstallationSettings({

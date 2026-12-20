@@ -1169,15 +1169,19 @@
 			border-radius: 0.125rem;
 		}
 
-		/* Keep text readable over Diwali lights without adding opaque backgrounds. */
-		&:has(:global([data-decoration='diwali'])) {
+		/* Keep text readable over Diwali and Christmas artwork without adding opaque backgrounds. */
+		&:has(
+				:global([data-decoration='diwali']),
+				:global([data-decoration='christmas-eve']),
+				:global([data-decoration='christmas-day'])
+			) {
 			& .day-head > span,
 			& .dom,
 			& .time-label,
 			& .time-event .event-title {
 				text-shadow:
-					0 0 1px rgb(0 0 0 / 90%),
-					0 1px 3px rgb(0 0 0 / 85%);
+					0 0 1px oklab(0 0 0 / 0.9),
+					0 1px 3px oklab(0 0 0 / 0.85);
 			}
 		}
 
@@ -1251,11 +1255,11 @@
 		align-items: center;
 		background: linear-gradient(
 				to bottom right,
-				color-mix(in oklch, var(--cal-color, var(--accent)), transparent 78%),
-				color-mix(in oklch, var(--cal-color, var(--accent)), transparent 66%)
+				color-mix(in oklch, var(--cal-color, var(--accent)), transparent 88%),
+				color-mix(in oklch, var(--cal-color, var(--accent)), transparent 69%)
 			),
 			color-mix(in oklch, var(--card), transparent 6%);
-		border: 1px solid color-mix(in oklch, var(--cal-color, var(--accent)), transparent 0%);
+		border: 1px solid color-mix(in oklch, var(--cal-color, var(--accent)), transparent 40%);
 		border-radius: 0.5rem;
 		color: white;
 		display: inline-flex;

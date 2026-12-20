@@ -39,8 +39,11 @@
 	<link rel="icon" type="image/svg+xml" href={favicon} />
 </svelte:head>
 
-<div class="app-root">
+<div
+	class="app-root"
+	class:no-backdrop-filter={page.url.searchParams.get('backdropFilter') === 'off'}
+>
 	<Wallpaper initialPhotos={data.photos} />
-	<!-- <SnowOverlay /> -->
+	<SnowOverlay />
 	<div class="app-content">{@render children()}</div>
 </div>

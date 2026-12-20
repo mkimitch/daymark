@@ -1,0 +1,309 @@
+<svg id="christmas-reduced-motion" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 132" width="100%" height="100%"
+	preserveAspectRatio="xMidYMax meet" aria-hidden="true" class="xmas-svg xmas-day-tree-presents">
+	<style>
+		.xmas-day-tree-presents {
+			--xd-blue: oklab(0.4995 -0.0305 -0.2194);
+			--xd-cranberry: oklab(0.5613 0.1865 0.0947);
+			--xd-emerald: oklab(0.7468 -0.1917 0.1461);
+			--xd-gold: oklab(0.8145 0.0178 0.1663);
+			--xd-orange: oklab(0.7028 0.1358 0.1317);
+			--xd-warm-white: oklab(0.9649 -0.0007 0.0461);
+			--xd-tree-glow: 0.9;
+		}
+
+		/* Static rest pose for string lights */
+		.xd-bulb-a,
+		.xd-bulb-b,
+		.xd-bulb-c {
+			opacity: 0.92;
+		}
+
+		/* Transform anchors */
+		.xd-star-topper {
+			transform-box: fill-box;
+			transform-origin: center;
+		}
+
+		.xd-gift-wiggle {
+			transform-box: fill-box;
+			transform-origin: 50% 100%;
+		}
+
+		.xd-bow-breathe {
+			transform-box: fill-box;
+			transform-origin: 50% 100%;
+		}
+
+		/* Opt in to motion; reduced-motion and static targets keep the calm rest pose. */
+		@media (prefers-reduced-motion: no-preference) {
+			:root:not(:target) .xd-bulb-a {
+				animation: xd-bulb-twinkle 2.3s ease-in-out infinite;
+			}
+
+			:root:not(:target) .xd-bulb-b {
+				animation: xd-bulb-twinkle 2.9s ease-in-out infinite -0.9s;
+			}
+
+			:root:not(:target) .xd-bulb-c {
+				animation: xd-bulb-twinkle 3.7s ease-in-out infinite -1.8s;
+			}
+
+			:root:not(:target) .xd-star-topper {
+				animation: xd-star-pulse 4.3s ease-in-out infinite;
+			}
+
+			:root:not(:target) .xd-gift-wiggle {
+				animation: xd-present-hop 9.5s ease-in-out infinite;
+			}
+
+			:root:not(:target) .xd-bow-breathe {
+				animation: xd-bow-gentle 5.3s ease-in-out infinite -1.4s;
+			}
+		}
+
+		@keyframes xd-bulb-twinkle {
+
+			0%,
+			100% {
+				opacity: 0.45;
+			}
+
+			50% {
+				opacity: 1;
+			}
+		}
+
+		@keyframes xd-star-pulse {
+
+			0%,
+			100% {
+				opacity: 0.84;
+				transform: scale(0.96);
+			}
+
+			50% {
+				opacity: 1;
+				transform: scale(1.06);
+			}
+		}
+
+		@keyframes xd-present-hop {
+
+			0%,
+			82%,
+			100% {
+				transform: translateY(0) rotate(0deg);
+			}
+
+			85% {
+				transform: translateY(-2.5px) rotate(-3.2deg);
+			}
+
+			88% {
+				transform: translateY(0) rotate(2.6deg);
+			}
+
+			91% {
+				transform: translateY(-1.8px) rotate(-2deg);
+			}
+
+			94% {
+				transform: translateY(0) rotate(0.8deg);
+			}
+		}
+
+		@keyframes xd-bow-gentle {
+
+			0%,
+			100% {
+				transform: scaleY(1);
+			}
+
+			50% {
+				transform: scaleY(1.06);
+			}
+		}
+	</style>
+	<defs>
+		<linearGradient id="xd-tre-edge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="oklab(0 0 0)" />
+			<stop offset="12%" stop-color="oklab(1 0 0)" />
+			<stop offset="88%" stop-color="oklab(1 0 0)" />
+			<stop offset="100%" stop-color="oklab(0 0 0)" />
+		</linearGradient>
+		<mask id="xd-tre-edge-mask">
+			<rect x="0" y="0" width="320" height="132" fill="url(#xd-tre-edge-grad)" />
+		</mask>
+		<radialGradient id="xd-tre-ambient" cx="46%" cy="84%">
+			<stop offset="0%" stop-color="oklab(0.8145 0.0178 0.1663)" stop-opacity="0.28" />
+			<stop offset="50%" stop-color="oklab(0.5613 0.1865 0.0947)" stop-opacity="0.09" />
+			<stop offset="100%" stop-color="oklab(0.2444 -0.0368 0.013)" stop-opacity="0" />
+		</radialGradient>
+		<radialGradient id="xd-tre-star-halo" cx="50%" cy="50%" r="50%">
+			<stop offset="0%" stop-color="oklab(0.9649 -0.0007 0.0461)" stop-opacity="0.72" />
+			<stop offset="48%" stop-color="oklab(0.8145 0.0178 0.1663)" stop-opacity="0.26" />
+			<stop offset="100%" stop-color="oklab(0.8145 0.0178 0.1663)" stop-opacity="0" />
+		</radialGradient>
+		<linearGradient id="xd-tre-pine-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="oklab(0.5572 -0.1041 0.0486)" />
+			<stop offset="58%" stop-color="oklab(0.4139 -0.0791 0.0365)" />
+			<stop offset="100%" stop-color="oklab(0.3048 -0.0562 0.0243)" />
+		</linearGradient>
+		<linearGradient id="xd-tre-gift-red" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="oklab(0.6147 0.1949 0.0807)" />
+			<stop offset="100%" stop-color="oklab(0.4156 0.1392 0.06)" />
+		</linearGradient>
+		<linearGradient id="xd-tre-gift-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="oklab(0.8832 0.0032 0.1436)" />
+			<stop offset="100%" stop-color="oklab(0.6371 0.0372 0.1248)" />
+		</linearGradient>
+		<linearGradient id="xd-tre-gift-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="oklab(0.6231 -0.0332 -0.1851)" />
+			<stop offset="100%" stop-color="oklab(0.3829 -0.0182 -0.1346)" />
+		</linearGradient>
+		<linearGradient id="xd-tre-gift-green" x1="0%" y1="0%" x2="0%" y2="100%">
+			<stop offset="0%" stop-color="oklab(0.7284 -0.1459 0.0642)" />
+			<stop offset="100%" stop-color="oklab(0.4632 -0.0908 0.0356)" />
+		</linearGradient>
+		<radialGradient id="xd-tre-bulb-halo" cx="50%" cy="50%" r="50%">
+			<stop offset="0%" stop-color="oklab(0.9649 -0.0007 0.0461)" stop-opacity="0.75" />
+			<stop offset="100%" stop-color="oklab(0.8145 0.0178 0.1663)" stop-opacity="0" />
+		</radialGradient>
+	</defs>
+	<g mask="url(#xd-tre-edge-mask)">
+		<rect x="0" y="18" width="320" height="114" fill="url(#xd-tre-ambient)" />
+	</g>
+	<g id="xmas-tree-hero">
+		<ellipse cx="136" cy="122.5" rx="54" ry="4.5" fill="oklab(0 0 0)" fill-opacity="0.3" />
+		<ellipse cx="136" cy="120.5" rx="34" ry="5" fill="oklab(0.4509 0.1504 0.0629)" />
+		<ellipse cx="136" cy="120.5" rx="34" ry="5" fill="none" stroke="oklab(0.84 0.0086 0.1502)" stroke-width="0.9"
+			stroke-dasharray="3 3" />
+		<rect x="129" y="106" width="14" height="15" rx="1.5" fill="oklab(0.4252 0.0462 0.0559)" />
+		<rect x="129" y="106" width="4" height="15" fill="oklab(0 0 0)" fill-opacity="0.2" />
+		<path d="M 136,68 L 184,108 Q 160,113 136,110 Q 112,113 88,108 Z" fill="url(#xd-tre-pine-grad)" />
+		<path d="M 136,52 L 175,88 Q 156,93 136,90 Q 116,93 97,88 Z" fill="url(#xd-tre-pine-grad)" />
+		<path d="M 136,37 L 166,69 Q 151,73 136,71 Q 121,73 106,69 Z" fill="url(#xd-tre-pine-grad)" />
+		<path d="M 136,24 L 156,51 Q 146,54 136,52.5 Q 126,54 116,51 Z" fill="url(#xd-tre-pine-grad)" />
+		<g fill="none" stroke="oklab(0.84 0.0086 0.1502)" stroke-width="1.35" stroke-opacity="0.82" stroke-dasharray="1.8 2.4"
+			stroke-linecap="round">
+			<path d="M 121,49 Q 136,55 152,46" />
+			<path d="M 111,68 Q 136,76 162,64" />
+			<path d="M 101,88 Q 136,98 171,84" />
+		</g>
+		<g id="xmas-tree-ornaments">
+			<circle cx="129" cy="46" r="3.4" fill="oklab(0.5613 0.1865 0.0947)" />
+			<circle cx="128" cy="44.8" r="1" fill="oklab(1 0 0)" fill-opacity="0.65" />
+			<circle cx="151" cy="64" r="3.8" fill="oklab(0.5613 0.1865 0.0947)" />
+			<circle cx="149.8" cy="62.7" r="1.1" fill="oklab(1 0 0)" fill-opacity="0.65" />
+			<circle cx="118" cy="85" r="4" fill="oklab(0.5613 0.1865 0.0947)" />
+			<circle cx="116.7" cy="83.6" r="1.2" fill="oklab(1 0 0)" fill-opacity="0.65" />
+			<circle cx="158" cy="99" r="4.1" fill="oklab(0.5613 0.1865 0.0947)" />
+			<circle cx="156.6" cy="97.5" r="1.2" fill="oklab(1 0 0)" fill-opacity="0.65" />
+			<circle cx="144" cy="44" r="3.2" fill="oklab(0.8145 0.0178 0.1663)" />
+			<circle cx="143" cy="42.9" r="0.95" fill="oklab(1 0 0)" fill-opacity="0.72" />
+			<circle cx="124" cy="66" r="3.6" fill="oklab(0.8145 0.0178 0.1663)" />
+			<circle cx="122.8" cy="64.8" r="1.05" fill="oklab(1 0 0)" fill-opacity="0.72" />
+			<circle cx="144" cy="84" r="3.9" fill="oklab(0.8145 0.0178 0.1663)" />
+			<circle cx="142.8" cy="82.7" r="1.15" fill="oklab(1 0 0)" fill-opacity="0.72" />
+			<circle cx="106" cy="102" r="3.8" fill="oklab(0.8145 0.0178 0.1663)" />
+			<circle cx="104.8" cy="100.7" r="1.1" fill="oklab(1 0 0)" fill-opacity="0.72" />
+			<circle cx="137" cy="68" r="3.1" fill="oklab(0.9263 -0.0034 -0.035)" />
+			<circle cx="136" cy="67" r="0.9" fill="oklab(1 0 0)" fill-opacity="0.85" />
+			<circle cx="133" cy="101" r="3.5" fill="oklab(0.9263 -0.0034 -0.035)" />
+			<circle cx="131.9" cy="99.8" r="1" fill="oklab(1 0 0)" fill-opacity="0.85" />
+		</g>
+		<g id="xmas-tree-lights">
+			<g class="xd-bulb-a">
+				<circle cx="136" cy="38" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="136" cy="38" r="1.9" fill="var(--xd-warm-white)" />
+				<circle cx="115" cy="65" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="115" cy="65" r="1.9" fill="var(--xd-blue)" />
+				<circle cx="158" cy="82" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="158" cy="82" r="2" fill="var(--xd-gold)" />
+				<circle cx="122" cy="103" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="122" cy="103" r="2" fill="var(--xd-cranberry)" />
+			</g>
+			<g class="xd-bulb-b">
+				<circle cx="126" cy="52" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="126" cy="52" r="1.9" fill="var(--xd-orange)" />
+				<circle cx="147" cy="72" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="147" cy="72" r="1.9" fill="var(--xd-emerald)" />
+				<circle cx="105" cy="86" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="105" cy="86" r="2" fill="var(--xd-warm-white)" />
+				<circle cx="171" cy="103" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="171" cy="103" r="2" fill="var(--xd-blue)" />
+			</g>
+			<g class="xd-bulb-c">
+				<circle cx="146" cy="53" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="146" cy="53" r="1.9" fill="var(--xd-cranberry)" />
+				<circle cx="132" cy="82" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="132" cy="82" r="2" fill="var(--xd-orange)" />
+				<circle cx="146" cy="98" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="146" cy="98" r="2" fill="var(--xd-emerald)" />
+				<circle cx="96" cy="105" r="5.5" fill="url(#xd-tre-bulb-halo)" />
+				<circle cx="96" cy="105" r="1.9" fill="var(--xd-gold)" />
+			</g>
+		</g>
+		<g id="xmas-star-topper" class="xd-star-topper">
+			<circle cx="136" cy="21" r="16" fill="url(#xd-tre-star-halo)" />
+			<polygon
+				points="136,11.5 138.6,17.8 145.4,18.2 140.1,22.5 141.8,29.1 136,25.5 130.2,29.1 131.9,22.5 126.6,18.2 133.4,17.8"
+				fill="oklab(0.9124 -0.0052 0.1235)" stroke="oklab(0.9751 -0.0025 0.0374)" stroke-width="0.6" />
+		</g>
+	</g>
+	<g id="xmas-presents-left">
+		<ellipse cx="78" cy="122.5" rx="28" ry="3.2" fill="oklab(0 0 0)" fill-opacity="0.26" />
+		<g>
+			<rect x="56" y="100" width="32" height="22" rx="2" fill="url(#xd-tre-gift-gold)" />
+			<g fill="oklab(1 0 0)" fill-opacity="0.2">
+				<rect x="61" y="100" width="2.6" height="22" />
+				<rect x="79" y="100" width="2.6" height="22" />
+			</g>
+			<rect x="54.5" y="96.5" width="35" height="4.5" rx="1.2" fill="oklab(0.9147 -0.0056 0.1214)" />
+			<rect x="69.5" y="96.5" width="5" height="25.5" fill="oklab(0.5427 0.1826 0.0765)" />
+			<path d="M 72,96.5 C 66,90 61.5,92.5 64,96.5 Z M 72,96.5 C 78,90 82.5,92.5 80,96.5 Z" fill="oklab(0.609 0.1965 0.0777)" />
+		</g>
+		<g>
+			<rect x="91" y="108" width="20" height="14" rx="1.6" fill="url(#xd-tre-gift-green)" />
+			<g fill="oklab(1 0 0)" fill-opacity="0.28">
+				<circle cx="95.5" cy="113" r="1.1" />
+				<circle cx="106.5" cy="113" r="1.1" />
+				<circle cx="96" cy="118.5" r="1.1" />
+				<circle cx="106" cy="118.5" r="1.1" />
+			</g>
+			<rect x="90" y="105.5" width="22" height="3.4" rx="1" fill="oklab(0.7991 -0.1441 0.0599)" />
+			<rect x="99.2" y="105.5" width="3.6" height="16.5" fill="oklab(0.84 0.0086 0.1502)" />
+			<path d="M 101,105.5 C 97,101 94,102.5 96,105.5 Z M 101,105.5 C 105,101 108,102.5 106,105.5 Z" fill="oklab(0.9124 -0.0052 0.1235)" />
+		</g>
+	</g>
+	<g id="xmas-presents-right">
+		<ellipse cx="226" cy="122.5" rx="42" ry="3.8" fill="oklab(0 0 0)" fill-opacity="0.28" />
+		<g>
+			<rect x="188" y="90" width="38" height="32" rx="2.2" fill="url(#xd-tre-gift-red)" />
+			<rect x="219" y="90" width="7" height="32" rx="1" fill="oklab(0 0 0)" fill-opacity="0.16" />
+			<rect x="186" y="86" width="42" height="5.2" rx="1.2" fill="oklab(0.6576 0.1855 0.0674)" />
+			<rect x="204" y="86" width="6" height="36" fill="oklab(0.84 0.0086 0.1502)" />
+		</g>
+		<g transform="translate(207, 79) rotate(-3)">
+			<rect x="-11" y="-6.5" width="22" height="13.5" rx="1.6" fill="url(#xd-tre-gift-green)" />
+			<rect x="-12" y="-9.5" width="24" height="3.6" rx="1" fill="oklab(0.7991 -0.1441 0.0599)" />
+			<rect x="-2" y="-9.5" width="4" height="16.5" fill="oklab(0.9649 -0.0007 0.0461)" />
+			<g class="xd-bow-breathe">
+				<path d="M 0,-9.5 C -5,-14.5 -8.5,-12.5 -6,-9.5 Z M 0,-9.5 C 5,-14.5 8.5,-12.5 6,-9.5 Z" fill="oklab(0.9649 -0.0007 0.0461)" />
+			</g>
+		</g>
+		<g id="xmas-present-playful" class="xd-gift-wiggle">
+			<rect x="230" y="98" width="32" height="24" rx="2" fill="url(#xd-tre-gift-blue)" />
+			<g fill="oklab(1 0 0)" fill-opacity="0.22">
+				<polygon points="236,105 238,107 236,109 234,107" />
+				<polygon points="256,105 258,107 256,109 254,107" />
+				<polygon points="236,115 238,117 236,119 234,117" />
+				<polygon points="256,115 258,117 256,119 254,117" />
+			</g>
+			<rect x="228.5" y="94.5" width="35" height="4.6" rx="1.2" fill="oklab(0.7137 -0.038 -0.1382)" />
+			<rect x="243.5" y="94.5" width="5" height="27.5" fill="oklab(0.84 0.0086 0.1502)" />
+			<path d="M 246,94.5 C 240,87.5 235.5,90 238,94.5 Z M 246,94.5 C 252,87.5 256.5,90 254,94.5 Z" fill="oklab(0.9124 -0.0052 0.1235)" />
+			<circle cx="246" cy="93.5" r="2.1" fill="oklab(0.9649 -0.0007 0.0461)" />
+		</g>
+	</g>
+</svg>

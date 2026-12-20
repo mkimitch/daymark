@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { birthdayFixture, fixtureFor, scenes, selectScenes } from './fixtures.mjs';
+import {
+	birthdayFixture,
+	christmasFixture,
+	fixtureFor,
+	scenes,
+	selectScenes
+} from './fixtures.mjs';
 
 test('scene selection rejects typos instead of recording the wrong holiday', () => {
 	assert.deepEqual(selectScenes([]), ['halloween', 'diwali']);
@@ -64,4 +70,22 @@ test('birthday preview exercises recurrence, cancellation, suppression, and time
 	const calendarIds = new Set(fixture['/api/calendars'].map((calendar) => calendar.id));
 	assert(events.every((event) => calendarIds.has(event.calendarId)));
 	assert.equal(new Set(events.map((event) => event.id)).size, events.length);
+});
+
+test('christmas preview includes both holidays, birthday precedence, and crowded mode', () => {
+	const normal = christmasFixture();
+	const crowded = christmasFixture({ weeks: 3, crowded: true });
+	assert.equal(normal['/api/calendar'].zone, 'America/Chicago');
+	assert.equal(crowded['/api/calendar-config'].calendarDisplay.weeks, 3);
+	const countOn = (fixture, day) =>
+		fixture['/api/calendar'].events.filter((event) => event.start.startsWith(day)).length;
+	assert.equal(countOn(normal, '2026-12-24'), 3);
+	assert.equal(countOn(normal, '2026-12-25'), 3);
+	assert(countOn(crowded, '2026-12-24') >= 4);
+	assert(countOn(crowded, '2026-12-25') >= 4);
+	assert(
+		normal['/api/calendar'].events.some(
+			(event) => event.start === '2026-12-24' && event.title.includes('Birthday')
+		)
+	);
 });

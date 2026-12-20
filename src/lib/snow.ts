@@ -67,6 +67,14 @@ const rand = (a = 0, b = 1) => lerp(a, b, Math.random());
 // Skew toward smaller values (lots of small flakes, few big)
 const randPow = (a: number, b: number, p: number) => a + (b - a) * Math.pow(Math.random(), p);
 
+const glowGradient = (ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) => {
+	const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+	gradient.addColorStop(0, 'rgba(255,255,255,1)');
+	gradient.addColorStop(0.4, 'rgba(255,255,255,0.6)');
+	gradient.addColorStop(1, 'rgba(255,255,255,0)');
+	return gradient;
+};
+
 export const createSnow = (canvas: HTMLCanvasElement, userConfig?: Partial<SnowConfig>) => {
 	const cfg: SnowConfig = {
 		...defaultConfig,
@@ -77,6 +85,17 @@ export const createSnow = (canvas: HTMLCanvasElement, userConfig?: Partial<SnowC
 
 	const ctx = canvas.getContext('2d');
 	if (!ctx) throw new Error('2D canvas not supported');
+
+	// Every glowing flake uses the same radial profile. Rasterize it once and
+	// scale the small sprite instead of constructing a gradient on every frame.
+	const glowSprite = document.createElement('canvas');
+	glowSprite.width = glowSprite.height = 64;
+	const spriteCtx = glowSprite.getContext('2d');
+	if (cfg.glow && spriteCtx) {
+		const center = glowSprite.width / 2;
+		spriteCtx.fillStyle = glowGradient(spriteCtx, center, center, center);
+		spriteCtx.fillRect(0, 0, glowSprite.width, glowSprite.height);
+	}
 
 	let raf = 0;
 	let lastT = performance.now();
@@ -193,21 +212,21 @@ export const createSnow = (canvas: HTMLCanvasElement, userConfig?: Partial<SnowC
 					spawn(f, i);
 				}
 
-				// Draw flake with glow
-				ctx.globalAlpha = f.opacity;
-				if (cfg.glow && f.r > 2) {
-					// Soft radial gradient for larger flakes
-					const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.5);
-					grad.addColorStop(0, 'rgba(255,255,255,1)');
-					grad.addColorStop(0.4, 'rgba(255,255,255,0.6)');
-					grad.addColorStop(1, 'rgba(255,255,255,0)');
-					ctx.fillStyle = grad;
-				} else {
-					ctx.fillStyle = 'white';
+				const glowing = cfg.glow && f.r > 2;
+				const radius = glowing ? f.r * 1.5 : f.r;
+				if (f.x + radius < 0 || f.x - radius > w || f.y + radius < 0 || f.y - radius > h) {
+					continue;
 				}
-				ctx.beginPath();
-				ctx.arc(f.x, f.y, cfg.glow && f.r > 2 ? f.r * 1.5 : f.r, 0, Math.PI * 2);
-				ctx.fill();
+
+				ctx.globalAlpha = f.opacity;
+				if (glowing && spriteCtx) {
+					ctx.drawImage(glowSprite, f.x - radius, f.y - radius, radius * 2, radius * 2);
+				} else {
+					ctx.fillStyle = glowing ? glowGradient(ctx, f.x, f.y, radius) : 'white';
+					ctx.beginPath();
+					ctx.arc(f.x, f.y, radius, 0, Math.PI * 2);
+					ctx.fill();
+				}
 			}
 		}
 

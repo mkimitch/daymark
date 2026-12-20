@@ -350,6 +350,23 @@ sudo journalctl -u pi-sysinfo.service -f
 - **IP shows as `unknown`**: The script may not be running, or the Pi is not exposing a usable IPv4 address. Check the service logs with `sudo journalctl -u pi-sysinfo.service`.
 - **Metrics not updating in production**: Ensure the browser host can reach `http://127.0.0.1:9000/sysinfo`. The current UI expects the Pi sidecar there in non-dev mode.
 
+### Kiosk rendering controls
+
+Append these query parameters to the dashboard URL to compare rendering performance
+on the kiosk. Change one at a time and measure screen presentations over the same
+interval with the same dashboard content.
+
+| Parameter                | Effect                                                |
+| ------------------------ | ----------------------------------------------------- |
+| `nosnow`                 | Disable the falling snow overlay when enabled.        |
+| `seasonMotion=off`       | Use static seasonal calendar decorations.             |
+| `weatherMotion=off`      | Stop looping weather animations on their first frame. |
+| `weatherRenderer=canvas` | Use Lottie's canvas renderer for weather icons.       |
+| `backdropFilter=off`     | Disable backdrop blur and saturation effects.         |
+
+The default weather renderer is SVG. Canvas rendering may improve frame pacing
+when animating many icons, but results depend on the kiosk's graphics stack.
+
 ## Data flow
 
 1. `src/routes/+layout.server.ts` prefetches weather, wallpaper metadata, and school lunch data for the first render.

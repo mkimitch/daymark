@@ -87,6 +87,10 @@ body {
 	z-index: 2;
 }
 
+.app-root.no-backdrop-filter * {
+	backdrop-filter: none !important;
+}
+
 /* Deferred Calendar internals */
 .cal-legend {
 	& .cal-legend-item {

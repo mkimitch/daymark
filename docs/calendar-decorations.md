@@ -3,6 +3,7 @@
 `CalendarDayDecoration.svelte` is an optional, presentational layer inside each calendar
 cell. `calendarDecorations.ts` matches the column's local civil date against a small
 registry with optional year constraints. Halloween matches October 31 every year;
+Christmas Eve matches December 24 and Christmas Day matches December 25 every year;
 Diwali / Deepavali covers November 6–10, 2026, with November 8 as its main day, independently of events or
 the current time. The matcher uses the same civil date as the visible day/month heading;
 it does not parse ISO timestamps or convert the column to UTC.
@@ -10,7 +11,7 @@ it does not parse ISO timestamps or convert the column to UTC.
 The cell's isolated stacking context places the decoration above its existing background
 and below all content. The decoration is absolutely positioned, clips its own artwork,
 ignores pointer events, and is hidden from assistive technology. No event wrappers, rows, event
-spacing, or event colors change. Diwali date labels, timed-event titles, and time labels
+spacing, or event colors change. Diwali and Christmas date labels, timed-event titles, and time labels
 receive a subtle dark text shadow to stay readable over the lights, while retaining their
 usual backgrounds. Weekend striping and today indicators remain intact.
 
@@ -64,6 +65,7 @@ Run `yarn dev`, then open:
 - `http://localhost:5173/?calendarPreviewDate=2027-10-27` for recurring Halloween in a future year.
 - `http://localhost:5173/?calendarPreviewDate=2026-11-06` for Diwali and its adjacent dates.
 - `http://localhost:5173/?calendarPreviewDate=2027-11-06` to check that Diwali does not recur automatically.
+- `http://localhost:5173/?calendarPreviewDate=2026-12-21` for Christmas Eve (December 24) and Christmas Day (December 25).
 - `http://localhost:5173/?calendarPreviewDate=2026-06-01` for an undecorated week.
 
 The calendar date parameter accepts a valid `YYYY-MM-DD` local date and changes only
@@ -74,13 +76,49 @@ lighting state in development. Omit it to exercise actual sunrise/sunset transit
 Reload after changing either parameter. Production builds ignore the lighting override. Browser developer tools
 can emulate 1200 × 1920 and reduced motion without changing operating system settings.
 
+## Christmas Eve and Christmas Day decorations
+
+December 24 resolves to `christmas-eve` (`ChristmasEveDecoration.svelte`) and December 25
+resolves to `christmas-day` (`ChristmasDayDecoration.svelte`) every year. Both keep
+fixed-holiday precedence over birthday detections and inherit installation density overrides
+under `decorations['christmas-eve']` and `decorations['christmas-day']`.
+
+Each holiday composes three external SVG image documents from
+`static/assets/holidays/christmas/` using `oklab()` colors throughout the SVGs and styles:
+
+- **Christmas Eve**: starry night sky with crescent moon and periodic sleigh flyby
+  (`xmas-eve-sky-sleigh.svg`), perimeter falling snow and margin stars
+  (`xmas-eve-snow-stars.svg`), and a lit snowy village (`xmas-eve-village.svg`) over a
+  translucent midnight-indigo wash and cool silver frame.
+- **Christmas Day**: evergreen garland with swinging brass bells, center bow, and fairy
+  lights (`xmas-day-garland.svg`), rising golden sparkles (`xmas-day-sparkles.svg`), and a
+  lit tree with presents (`xmas-day-tree-presents.svg`) over a translucent evergreen-to-hearth
+  wash and warm gold frame.
+
+Masks soften the upper-left corner behind the date numeral and keep particle overlays along
+the margins. Crowded cells under `adaptive` density, explicit `reduced` density, and short
+(`<= 12rem`) or narrow (`<= 7.25rem`) cells omit the particle overlays and soften the top and
+bottom layers. Solar lighting (`isNight`) brightens artwork and frames over six seconds.
+Each SVG defaults to its static rest pose and opts in to motion only under
+`@media (prefers-reduced-motion: no-preference)` when `:root:not(:target)`, so both system
+reduced motion and `?seasonMotion=off` select `?motion=static#christmas-reduced-motion` with
+zero running animations.
+
+- Run `yarn preview:christmas` for the real dashboard with fictional calendar data.
+- Add `&calendarPreviewLighting=day` or `&calendarPreviewLighting=night`,
+  `&decorationDensity=full` or `&decorationDensity=reduced`, or `&seasonMotion=off`.
+- Run `yarn test:christmas-decorations --capture` to verify both themes and all six SVGs in
+  Chromium and write screenshots under `artifacts/demos/christmas/`. Add `--production` to
+  exercise a production build of the fixture. Set `DEMO_CHROMIUM_PATH` to use an installed
+  browser.
+
 ## Birthday decorations
 
 Daymark decorates the start date of a qualifying visible birthday occurrence, including
 future dates in the displayed calendar range. It uses the original civil date for
 date-only events and the calendar timezone for timestamps. Daymark's calendar
 suppressions apply before birthday detection. Multiple birthdays and duplicate
-sources share one decoration per column. Thanksgiving, Halloween, and Diwali keep
+sources share one decoration per column. Thanksgiving, Halloween, Christmas Eve, Christmas Day, and Diwali keep
 their existing precedence on overlapping dates.
 
 An explicit birthday event type qualifies for both timed and all-day occurrences.

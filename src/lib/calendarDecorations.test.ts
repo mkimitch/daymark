@@ -118,6 +118,34 @@ describe('calendar day decorations', () => {
 		}
 	});
 
+	it.each([2026, 2027, 2028, 2035])(
+		'matches Christmas Eve and Christmas Day throughout %i without decorating adjacent dates',
+		(year) => {
+			for (const hour of [0, 12, 23]) {
+				expect(getCalendarDecoration(new Date(year, 11, 23, hour, 59))).toBeNull();
+				expect(getCalendarDecoration(new Date(year, 11, 24, hour, 59))).toBe('christmas-eve');
+				expect(getCalendarDecoration(new Date(year, 11, 25, hour, 59))).toBe('christmas-day');
+				expect(getCalendarDecoration(new Date(year, 11, 26, hour, 59))).toBeNull();
+			}
+		}
+	);
+
+	it('decorates only December 24 and 25 in a week containing Christmas', () => {
+		const range = resolveCalendarDisplayRange(new Date(2026, 11, 21), {
+			weeks: 1,
+			anchor: 'rolling'
+		});
+		expect(range.days.map((date) => getCalendarDecoration(date))).toEqual([
+			null,
+			null,
+			null,
+			'christmas-eve',
+			'christmas-day',
+			null,
+			null
+		]);
+	});
+
 	it('decorates only October 31 in a week crossing into November', () => {
 		const range = resolveCalendarDisplayRange(new Date(2026, 9, 28), {
 			weeks: 1,
@@ -252,6 +280,12 @@ describe('birthday occurrences', () => {
 		).toEqual([null, 'birthday', null, 'thanksgiving', null, null, null]);
 		expect(getCalendarDecoration(new Date(2026, 9, 31), { hasBirthday: true })).toBe('halloween');
 		expect(getCalendarDecoration(new Date(2026, 10, 8), { hasBirthday: true })).toBe('diwali');
+		expect(getCalendarDecoration(new Date(2026, 11, 24), { hasBirthday: true })).toBe(
+			'christmas-eve'
+		);
+		expect(getCalendarDecoration(new Date(2026, 11, 25), { hasBirthday: true })).toBe(
+			'christmas-day'
+		);
 		expect(getCalendarDecoration(new Date(NaN), { hasBirthday: true })).toBeNull();
 	});
 });

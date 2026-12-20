@@ -1,0 +1,192 @@
+<svg id="christmas-reduced-motion" focusable="false" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" overflow="hidden" aria-hidden="true" class="xmas-svg xmas-eve-snow-stars">
+  <style>
+    .xmas-eve-snow-stars {
+      --xe-gold: oklab(0.8987 0.0051 0.1189);
+      --xe-silver: oklab(0.9263 -0.0034 -0.035);
+      --xe-snow: oklab(0.9658 -0.002 -0.016);
+      --xe-snow-opacity: 0.86;
+    }
+
+    .xe-snow-root {
+      opacity: var(--xe-snow-opacity);
+    }
+
+    /* Static rest pose for snowflakes and margin stars */
+    .xe-flake {
+      opacity: 0.48;
+      transform: translate3d(0, calc(var(--drop, 115px) * 0.35), 0);
+    }
+
+    .xe-star-a,
+    .xe-star-b,
+    .xe-star-c {
+      opacity: 0.72;
+    }
+
+    /* Opt in to motion; reduced-motion and static targets keep the calm rest pose. */
+    @media (prefers-reduced-motion: no-preference) {
+      :root:not(:target) .xe-flake {
+        animation: xe-snow-fall var(--dur, 9.7s) linear infinite var(--delay, 0s);
+        will-change: transform, opacity;
+      }
+
+      :root:not(:target) .xe-star-a {
+        animation: xe-margin-twinkle 4.3s ease-in-out infinite var(--delay, 0s);
+      }
+
+      :root:not(:target) .xe-star-b {
+        animation: xe-margin-twinkle 5.9s ease-in-out infinite var(--delay, 0s);
+      }
+
+      :root:not(:target) .xe-star-c {
+        animation: xe-margin-twinkle 7.1s ease-in-out infinite var(--delay, 0s);
+      }
+    }
+
+    @keyframes xe-snow-fall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+      }
+      14% {
+        opacity: var(--peak, 0.86);
+        transform: translate3d(calc(var(--sway, 10px) * 0.45), calc(var(--drop, 115px) * 0.14), 0);
+      }
+      50% {
+        opacity: var(--peak, 0.86);
+        transform: translate3d(calc(var(--sway, 10px) * -0.5), calc(var(--drop, 115px) * 0.5), 0);
+      }
+      84% {
+        opacity: calc(var(--peak, 0.86) * 0.42);
+        transform: translate3d(calc(var(--sway, 10px) * 0.55), calc(var(--drop, 115px) * 0.84), 0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 10px) * 0.15), var(--drop, 115px), 0);
+      }
+    }
+
+    @keyframes xe-margin-twinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.96; }
+    }
+  </style>
+
+  <defs>
+    
+    <radialGradient id="xe-snw-dot-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="oklab(1 0 0)" stop-opacity="0.98" />
+      <stop offset="52%" stop-color="oklab(0.9263 -0.0034 -0.035)" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="oklab(0.7631 -0.0104 -0.0672)" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="xe-snw-star-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="oklab(0.9658 -0.0041 0.0529)" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="oklab(0.8987 0.0051 0.1189)" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="oklab(0.8987 0.0051 0.1189)" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <g id="xe-snw-orb-md">
+      <circle cx="0" cy="0" r="3.2" fill="url(#xe-snw-dot-grad)" />
+      <circle cx="0" cy="0" r="1.1" fill="oklab(1 0 0)" />
+    </g>
+
+    <g id="xe-snw-orb-sm">
+      <circle cx="0" cy="0" r="2.2" fill="url(#xe-snw-dot-grad)" />
+      <circle cx="0" cy="0" r="0.8" fill="oklab(1 0 0)" />
+    </g>
+
+    
+    <g id="xe-snw-crystal-md" stroke="var(--xe-snow)" stroke-width="0.9" stroke-linecap="round">
+      <line x1="0" y1="-4.2" x2="0" y2="4.2" />
+      <line x1="-3.64" y1="-2.1" x2="3.64" y2="2.1" />
+      <line x1="-3.64" y1="2.1" x2="3.64" y2="-2.1" />
+      <circle cx="0" cy="0" r="0.95" fill="oklab(1 0 0)" stroke="none" />
+    </g>
+
+    <g id="xe-snw-crystal-sm" stroke="var(--xe-snow)" stroke-width="0.75" stroke-linecap="round">
+      <line x1="0" y1="-3" x2="0" y2="3" />
+      <line x1="-2.6" y1="-1.5" x2="2.6" y2="1.5" />
+      <line x1="-2.6" y1="1.5" x2="2.6" y2="-1.5" />
+      <circle cx="0" cy="0" r="0.75" fill="oklab(1 0 0)" stroke="none" />
+    </g>
+
+    
+    <g id="xe-snw-star-gold">
+      <circle cx="0" cy="0" r="5.2" fill="url(#xe-snw-star-glow)" />
+      <path d="M 0,-5.4 Q 0.4,-0.4 5.4,0 Q 0.4,0.4 0,5.4 Q -0.4,0.4 -5.4,0 Q -0.4,-0.4 0,-5.4 Z" fill="var(--xe-gold)" />
+      <circle cx="0" cy="0" r="0.85" fill="oklab(1 0 0)" />
+    </g>
+
+    <g id="xe-snw-star-silver">
+      <circle cx="0" cy="0" r="3.6" fill="url(#xe-snw-star-glow)" />
+      <path d="M 0,-3.8 Q 0.28,-0.28 3.8,0 Q 0.28,0.28 0,3.8 Q -0.28,0.28 -3.8,0 Q -0.28,-0.28 0,-3.8 Z" fill="var(--xe-silver)" />
+      <circle cx="0" cy="0" r="0.6" fill="oklab(1 0 0)" />
+    </g>
+  </defs>
+
+  <g class="xe-snow-root">
+    
+    <g id="xe-margin-stars-layer">
+      <g class="xe-star-a" style="--delay: -0.9s;">
+        <use href="#xe-snw-star-gold" x="12%" y="28%" />
+      </g>
+      <g class="xe-star-b" style="--delay: -2.4s;">
+        <use href="#xe-snw-star-silver" x="88%" y="26%" />
+      </g>
+      <g class="xe-star-c" style="--delay: -3.7s;">
+        <use href="#xe-snw-star-silver" x="9%" y="50%" />
+      </g>
+      <g class="xe-star-a" style="--delay: -1.8s;">
+        <use href="#xe-snw-star-gold" x="91%" y="48%" />
+      </g>
+      <g class="xe-star-b" style="--delay: -4.2s;">
+        <use href="#xe-snw-star-gold" x="16%" y="70%" />
+      </g>
+      <g class="xe-star-c" style="--delay: -0.6s;">
+        <use href="#xe-snw-star-silver" x="85%" y="68%" />
+      </g>
+    </g>
+
+    
+    <g id="xe-falling-snow-layer">
+      
+      <g class="xe-flake" style="--delay: -1.3s; --drop: 112px; --dur: 8.9s; --peak: 0.86; --sway: 10px;">
+        <use href="#xe-snw-crystal-md" x="9%" y="10%" />
+      </g>
+      <g class="xe-flake" style="--delay: -4.2s; --drop: 118px; --dur: 10.1s; --peak: 0.84; --sway: -11px;">
+        <use href="#xe-snw-orb-md" x="89%" y="12%" />
+      </g>
+      <g class="xe-flake" style="--delay: -6.1s; --drop: 96px; --dur: 7.9s; --peak: 0.76; --sway: -8px;">
+        <use href="#xe-snw-orb-sm" x="21%" y="18%" />
+      </g>
+      <g class="xe-flake" style="--delay: -2.5s; --drop: 102px; --dur: 9.7s; --peak: 0.8; --sway: 9px;">
+        <use href="#xe-snw-crystal-sm" x="79%" y="20%" />
+      </g>
+
+      
+      <g class="xe-flake" style="--delay: -3.1s; --drop: 126px; --dur: 11.3s; --peak: 0.86; --sway: 12px;">
+        <use href="#xe-snw-orb-md" x="7%" y="40%" />
+      </g>
+      <g class="xe-flake" style="--delay: -7.4s; --drop: 132px; --dur: 12.7s; --peak: 0.82; --sway: -12px;">
+        <use href="#xe-snw-orb-md" x="93%" y="38%" />
+      </g>
+      <g class="xe-flake" style="--delay: -0.8s; --drop: 92px; --dur: 7.3s; --peak: 0.8; --sway: -9px;">
+        <use href="#xe-snw-crystal-sm" x="16%" y="58%" />
+      </g>
+      <g class="xe-flake" style="--delay: -5.5s; --drop: 98px; --dur: 8.3s; --peak: 0.78; --sway: 8px;">
+        <use href="#xe-snw-orb-sm" x="84%" y="56%" />
+      </g>
+
+      
+      <g class="xe-flake" style="--delay: -2.9s; --drop: 64px; --dur: 6.7s; --peak: 0.76; --sway: 7px;">
+        <use href="#xe-snw-orb-sm" x="11%" y="72%" />
+      </g>
+      <g class="xe-flake" style="--delay: -4.7s; --drop: 68px; --dur: 7.1s; --peak: 0.78; --sway: -7px;">
+        <use href="#xe-snw-orb-md" x="88%" y="71%" />
+      </g>
+    </g>
+  </g>
+</svg>

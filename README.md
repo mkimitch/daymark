@@ -1,6 +1,6 @@
 # Daymark
 
-Daymark is a family-room information board built with SvelteKit. The UI is tuned for a 1920×1200 portrait display and combines shared household information, ambient visuals, and host health metrics in a single kiosk-friendly screen.
+Daymark is a family-room information board built with SvelteKit. The UI is tuned for a 1200×1920 portrait display and combines shared household information, ambient visuals, and host health metrics in a single kiosk-friendly screen.
 
 ## Rebrand status
 
@@ -41,9 +41,25 @@ All events shown below are fictional demonstration data.
 
 ![Animated Diwali calendar decorations in Daymark](./docs/media/demos/diwali.webp)
 
-Regenerate both with `yarn demos:generate`. See the
+Regenerate Halloween and Diwali with `yarn demos:generate`. See the
 [capture and export guide](docs/holiday-animation-demos.md) for setup, individual
 scenes and social media exports.
+
+### Christmas Eve
+
+![A sleigh and reindeer cross the starry sky above the Christmas Eve calendar entries, with falling snow and glowing village windows below](./docs/media/demos/christmas-eve.webp)
+
+See the [Christmas Eve still image](./docs/media/demos/christmas-eve-poster.png).
+
+### Christmas Day
+
+![Brass bells sway above the Christmas Day calendar entries as golden sparkles rise beside a lit tree with a pulsing star and a bouncing blue present](./docs/media/demos/christmas-day.webp)
+
+See the [Christmas Day still image](./docs/media/demos/christmas-day-poster.png) or the
+[Christmas showcase](docs/media/christmas-showcase/README.md) for the social videos and capture instructions.
+
+For new demonstrations and publication assets, follow the
+[shared showcase production guide](docs/media/AGENTS.md).
 
 ## Birthday decorations
 

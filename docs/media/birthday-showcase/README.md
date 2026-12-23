@@ -2,6 +2,10 @@
 
 The 36-second showcase uses Daymark’s real calendar, birthday SVGs, Noto Sans, and Daymark mark. All events are fictional. The 4:5 and 9:16 cuts use the same footage with framing adjusted for each aspect ratio.
 
+See the [shared showcase production guide](../AGENTS.md) for reusable standards.
+This showcase is the publication-format baseline, with its own footage, titles,
+timings and framing recorded here.
+
 | Use                                                      | Video                                        | Cover or still                                      |
 | -------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------- |
 | LinkedIn feed, 1080 × 1350                               | [MP4](exports/daymark-birthday-linkedin.mp4) | [PNG](exports/daymark-birthday-linkedin-cover.png)  |
@@ -43,3 +47,11 @@ yarn node docs/media/birthday-showcase/source/verify.mjs
 Stop the preview with Ctrl+C after capturing. The capture keeps the two birthday columns from the existing fixture, uses a single calendar entry for Morgan’s birthday, and gives Monday an ordinary event. It checks that Morgan’s and Parker’s titles start at the same left edge. Chromium records a 12-second take of the three-day crop at 3× from the 1200 × 1920 kiosk layout using 30 fps virtual-time sampling. It captures the static frame with the browser’s reduced-motion preference. An 11-second loop of the take uses a one-second blend at the seam and supplies the moving footage for both films and the README WebP.
 
 The verifier checks encoding and dimensions, then plays both films through in mobile-size Chromium viewports. It captures the cover and one frame per second with a 40 CSS-pixel playback bar over the films. Lossless footage, geometry, and mobile review screenshots live in the ignored `capture/` directory. To adjust framing or titles, reuse the captured footage by rerunning `edit.py` and `verify.mjs`.
+
+The edit uses the same 30 fps RGB loop for both films and exports the 18 fps looping
+WebP and a representative poster from that source. The social encodes use CRF 17,
+BT.709, square pixels, `yuv420p` and `faststart`; the exact layout, title and camera
+cues are in [`source/edit.py`](source/edit.py). The [verifier](source/verify.mjs)
+tests local playback and WebP motion; hosted platform rendering and creative
+acceptance require their own review. Virtual-time sampling does not measure
+real-time kiosk rendering performance.

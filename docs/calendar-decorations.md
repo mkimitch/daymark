@@ -1,5 +1,8 @@
 # Calendar day decorations
 
+For recording or publishing demonstrations of these features, follow the isolated
+fixture workflows and [shared showcase production guide](media/AGENTS.md).
+
 `CalendarDayDecoration.svelte` is an optional, presentational layer inside each calendar
 cell. `calendarDecorations.ts` matches the column's local civil date against a small
 registry with optional year constraints. Halloween matches October 31 every year;
@@ -105,12 +108,24 @@ reduced motion and `?seasonMotion=off` select `?motion=static#christmas-reduced-
 zero running animations.
 
 - Run `yarn preview:christmas` for the real dashboard with fictional calendar data.
+- The preview uses `christmasPreviewDate` (December 21, 2026) and `christmasFixture`
+  in [`scripts/demos/fixtures.mjs`](../scripts/demos/fixtures.mjs). The fixture includes
+  both holidays, an overlapping fictional birthday on Christmas Eve, and surrounding
+  days for calendar context. `christmasFixture({ crowded: true })` adds events to
+  both holidays; `weeks: 3` exercises shorter cells.
 - Add `&calendarPreviewLighting=day` or `&calendarPreviewLighting=night`,
   `&decorationDensity=full` or `&decorationDensity=reduced`, or `&seasonMotion=off`.
+  The lighting override requires the development fixture; production ignores it.
 - Run `yarn test:christmas-decorations --capture` to verify both themes and all six SVGs in
   Chromium and write screenshots under `artifacts/demos/christmas/`. Add `--production` to
   exercise a production build of the fixture. Set `DEMO_CHROMIUM_PATH` to use an installed
   browser.
+
+For motion planning, consult the actual [Christmas SVGs](../static/assets/holidays/christmas/)
+for their animation periods. The sleigh flyby currently has a 22-second cycle,
+with a negative phase delay; a short generic loop may miss the flyby. The browser
+suite delegates individual SVG geometry and motion checks to
+[`verify-christmas-art.mjs`](../scripts/demos/verify-christmas-art.mjs).
 
 ## Birthday decorations
 

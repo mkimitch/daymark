@@ -2,6 +2,14 @@
 
 The first-draft film and cover are in `review/`. The 36-second silent film uses Daymark’s real calendar, Noto Sans, and the project’s SVG mark. The publication workspace is a sibling of the original Thanksgiving showcase.
 
+See the [shared showcase production guide](../AGENTS.md) for reusable standards.
+This draft is a reference for choreography, high-resolution detail shots, motion
+verification and phone-size playback. Its separately composed cover is an
+intentional thumbnail treatment from this workflow.
+
+- [1080 × 1350 MP4 draft](review/thanksgiving-comes-to-daymark-draft.mp4)
+- [1080 × 1350 PNG cover draft](review/thanksgiving-comes-to-daymark-cover-draft.png)
+
 ## Edit and motion cues
 
 | Film time | Picture |
@@ -22,7 +30,7 @@ First fingerprint the original showcase and start the disposable fictional previ
 
 ```sh
 p=docs/media/thanksgiving-showcase-publication
-mkdir -p "$p/capture" "$p/exports"
+mkdir -p "$p/capture" "$p/review"
 find docs/media/thanksgiving-showcase -type f -print0 | sort -z | xargs -0 sha256sum > "$p/capture/original.sha256"
 yarn preview:thanksgiving
 ```
@@ -48,3 +56,9 @@ Stop the disposable preview with Ctrl-C. Keep `capture/` locally for reuse. It c
 The kiosk viewport is 1200 × 1920 CSS pixels. Chromium captures the Wednesday–Friday background once at 2× and the Thursday cell at 4×. Its CSS animations and the animations created by the manual preview buttons share one 30 fps sampling clock. The compositor replaces the Thursday cell with the corresponding lossless frame before applying each uniformly scaled camera crop.
 
 The browser checks both peck variants against the existing attachment, beak travel, eye clearance, and recovery assertions. It checks the real reduced-motion rendering. The verifier compares decoded beak poses, foot position, and the wattle outline against the browser’s SVG geometry. It also checks every source foliage frame and verifies the RGB frames in the six clips against the source. The mobile review plays the encoded MP4 muted from start to finish at both CSS widths, saves a frame for every second, and captures the principal shots and cover with a simulated 40 CSS-pixel playback bar.
+
+This draft's main film is a motion study; the reduced-motion check is separate
+from the film's moving calendar. The original showcase includes a static/dense
+scene in its edit. The draft uses 30 fps precise timeline sampling and a silent
+BT.709 H.264 export (CRF 16). See [`source/edit.py`](source/edit.py) for the exact
+composition and [`source/verify.py`](source/verify.py) for measured motion checks.
